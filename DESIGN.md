@@ -40,7 +40,7 @@ Paper / ink (the windows themselves — sheets of aged paper laid over the water
 | `--paper-hi`    | `#efe6cf`                    | sheet gradient top |
 | `--paper-md`    | `#e7dabb`                    | sheet gradient middle |
 | `--paper-lo`    | `#dbcba4`                    | sheet gradient lower edge, aged |
-| `--paper-shade` | `#c9b68c`                    | the sheet peeking out beneath (stacked-page shadow) |
+| `--paper-shade` | `#c9b68c`                    | legacy/unused — was the stacked-page shadow, retired for the rough-edge deckle |
 | `--ink-strong`  | `#2e2517`                    | primary text on paper (iron-gall ink) |
 | `--ink-soft`    | `#5f5138`                    | muted meta text on paper (labels, dates, summaries) |
 | `--ember`       | `#9c5407`                    | burnt amber: headings/values on paper |
@@ -60,10 +60,18 @@ ink — no drop shadow; paper doesn't need one.
 
 ## The FF9 window (core component `.window`)
 
-The window is now a sheet of aged paper laid over the dark water: a cream-to-tan gradient
-with an SVG fractal-noise grain layered underneath for paper fiber, a thin warm edge line,
-stacked-sheet offset shadows (as if another sheet peeks out beneath it), and a faint aged-edge
-inset vignette. Each sheet also carries a sub-degree `rotate` (via the standalone `rotate`
+The window is a single sheet of handmade paper laid over the dark water, with a **rough,
+deckled edge** — the sheet's contour itself is slightly irregular, like torn or moulded
+paper, rather than a crisp rect with a stacked second-sheet shadow (that stacked-sheet look
+is retired). The paint — cream-to-tan gradient, SVG fractal-noise grain, thin warm edge
+line, aged-edge inset vignette — lives entirely on a `::before` layer, which is run through
+an SVG displacement filter (`<svg class="defs-only">`, inlined in `layouts/baseof.html`
+right after `<body>`): a `feTurbulence` fractal-noise field pushes the layer's silhouette
+around via `feDisplacementMap`. Three filters — `#rough-a` (seed 7), `#rough-b` (seed 23),
+`#rough-c` (seed 41) — share the same recipe (`baseFrequency="0.018 0.028"`, 4 octaves,
+`scale="9"`) so adjacent sheets don't share an identical deckle. The `.window` element
+itself keeps layout, padding and text color only — never filtered, so text is never
+distorted. Each sheet also carries a sub-degree `rotate` (via the standalone `rotate`
 property, not `transform`) so the panels read as loose, individually-placed records rather
 than a rigid grid — up to `.55deg` on the command menu; e.g. the list sheets lean
 `-.25deg`, the footer nav `-.4deg`.
@@ -71,38 +79,62 @@ than a rigid grid — up to `.55deg` on the command menu; e.g. the list sheets l
 ```css
 .window {
   position: relative;
-  border: 1px solid var(--edge);
-  border-radius: 3px;
-  background:
-    var(--grain),
-    linear-gradient(168deg, var(--paper-hi), var(--paper-md) 55%, var(--paper-lo));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 250, .35),
-    inset 0 0 22px rgba(122, 96, 52, .16),
-    4px 5px 0 -2px var(--paper-shade),
-    4px 5px 0 -1px rgba(62, 48, 26, .45),
-    0 12px 28px rgba(0, 0, 0, .55),
-    8px 10px 22px rgba(0, 0, 0, .35);
+  isolation: isolate; /* keeps ::before's z-index: -1 contained */
   padding: 1rem 1.25rem;
   color: var(--ink-strong);
+  --sheet: linear-gradient(168deg, var(--paper-hi), var(--paper-md) 55%, var(--paper-lo));
+  --rough: url('#rough-a');
+}
+
+.window::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid var(--edge);
+  border-radius: 3px;
+  background: var(--grain), var(--sheet);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 250, .35),
+    inset 0 0 22px rgba(122, 96, 52, .16);
+  filter:
+    var(--rough)
+    drop-shadow(0 10px 18px rgba(0, 0, 0, .5))
+    drop-shadow(7px 9px 12px rgba(0, 0, 0, .28));
 }
 ```
+
+The border and inset vignette ride the filtered `::before`, so the edge line and aged
+shading go wavy with the deckle — intentional. The cast shadow is a `drop-shadow()` chain
+placed *after* the displacement in the `filter` list, so it follows the rough silhouette
+instead of betraying a straight rect underneath (a plain `box-shadow` on `.window` would do
+exactly that, so it's gone entirely). `--rough` is assigned per window kind alongside the
+rotation rules: help-bar and footer-nav get `#rough-b`, the command menu gets `#rough-c`,
+and the main reading sheets (roster/list/prose) keep the default `#rough-a`.
 
 **Overlap.** The top-of-page sheets sit clear of one another now — only the **footer nav**
 still rides up over the main sheet's lower edge, via a negative margin (`-1rem`, softened to
 `-.5rem` below 880px) and a `z-index` of 2 over the main column's 1. Grid/flex items accept
 `z-index` without `position`, and the rotations already create stacking contexts, so the
-footer nav's corner still reads as a page laid across the sheet beneath it. The final
-`8px 10px 22px` layer of the box-shadow is the cast shadow that sells that overlap.
+footer nav's corner still reads as a page laid across the sheet beneath it. The
+`drop-shadow()` chain on its `::before`, following its own rough contour, is the cast shadow
+that sells that overlap.
 
-Variant `.window--deep` (for prose panels): brighter reading-sheet gradient
-(`#f2ead6` → `#e9debf` → `--paper-lo`), same border/shadow, more padding.
+Variant `.window--deep` (for prose panels): only overrides `--sheet` (brighter reading-sheet
+gradient, `#f2ead6` → `#e9debf` → `--paper-lo`) and padding; border, shadow and deckle filter
+are inherited from the base `.window`/`.window::before` rules.
 
-Mobile command-menu pills (below 880px) get the same paper treatment at pill scale: 1px
-`--edge` border, grained cream-to-tan gradient, and a small stacked-shade + drop shadow in
-place of the old beveled pill. A hovered/selected pill re-declares its full background with
-the amber ink wash layered on top of the paper grain+gradient stack (the shared selection
-rule's `background` shorthand would otherwise wipe the paper out from under it).
+Mobile command-menu pills (below 880px) get the same restructuring at pill scale: the paper
+— grained cream-to-tan gradient, 1px `--edge` border — moves onto a filtered pseudo-element
+too. Since the quill cursor already owns `::before` on the pill link, the paper rides
+`::after` instead, filtered with `#rough-pill` (same recipe, smaller `scale="5"`, more
+generous filter region since the element is small) plus one small `drop-shadow()`. The
+stacked-shade layer is gone. Because the paper now sits behind the pill in its own layer,
+the hover/selected amber ink wash is just a plain `background` gradient on the pill element
+itself — no need to re-declare the grain+gradient stack under it, as the old beveled-pill
+rule had to. The `.command-menu__status` readout gets the identical `::before` treatment
+(no quill conflict there, so it doesn't need `::after`). `[aria-current]` behavior is
+unchanged.
 
 ## Page background (signature, part 1)
 

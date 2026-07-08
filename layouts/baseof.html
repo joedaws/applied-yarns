@@ -16,6 +16,33 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to the record</a>
+
+  {{/*
+    Deckle-edge filters for the .window paper sheets: fractal-noise displacement
+    gives each sheet's silhouette a rough, torn/moulded-paper contour instead of a
+    crisp rect. Three seeds (a/b/c) so adjacent sheets don't share an identical
+    edge; a fourth, smaller-scale variant for the mobile command pills.
+  */}}
+  <svg class="defs-only" aria-hidden="true" focusable="false"
+       style="position:absolute;width:0;height:0;overflow:hidden">
+    <filter id="rough-a" x="-3%" y="-8%" width="106%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018 0.028" numOctaves="4" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="rough-b" x="-3%" y="-8%" width="106%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018 0.028" numOctaves="4" seed="23" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="rough-c" x="-3%" y="-8%" width="106%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018 0.028" numOctaves="4" seed="41" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="rough-pill" x="-10%" y="-25%" width="120%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018 0.028" numOctaves="4" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
   <div class="bg-rings" aria-hidden="true"></div>
 
   <div class="page-grid">

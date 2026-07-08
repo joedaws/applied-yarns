@@ -26,6 +26,12 @@ here first; when inventing something new, log it here.
   a spooled sounding line (~400 fathom standard length). A reel that plays out fully
   without finding bottom is logged as "dry." Every reel on record has come back dry,
   except the singular anomalous case in "The Dry Reel."
+- **The longest Hush on record** — at Crake Hollow, the bellwren silence that preceded it
+  traveled cage to cage over most of an hour rather than the usual few minutes, and the
+  Hush itself did not pass within the hour "as they nearly always do" but held from midday
+  to the following dawn (see "The Keeper of Crake Hollow"). The birds resumed raggedly at
+  dawn in reverse of the order they fell silent, except Orlha's oldest bird, which has not
+  sung since — it neither died nor sickened, simply stopped, and Orlha keeps it regardless.
 
 ## Geography — shore-holds of the Ring
 
@@ -64,6 +70,13 @@ here first; when inventing something new, log it here.
   twice yearly, timed to shearing. Flattened, unhurried vowels in speech, often mimicked
   and underestimated by other holds. Keep no bellwrens, observe no Hush-rites — but are
   not exempt from the Hush itself.
+- **The Osselwick netters** — deep-water night-net fishers of the glasseye char, working
+  the unsounded deep nightly by necessity (the char runs only in weighted night-nets on
+  calm water). Pay the lake briskly and without ceremony, "the way one nods to a landlord."
+  Eat glasseye char themselves and consider the sinking-dreams it causes restful rather
+  than troubling; custom of serving char to a child before their first night-net crewing,
+  to settle the nerves beforehand. Coined the term "vaultback." Captains dine out on
+  vaultback sightings at Marrow Bight fairs but log them dryly in their own ships' logs.
 
 ## Politics / factions
 
@@ -95,6 +108,15 @@ here first; when inventing something new, log it here.
   license. Also the closest thing the Ring has to authorities on lake cryptids (vaultback
   count, etc.) — mostly by default, since "no one else particularly cares to" argue it.
   Rian Calder has served six years with the Order.
+- **The Sounding Order's politics** — the Order's station rights and shore-hold tithes are
+  justified by the sounding task's continuation rather than its completion, since a body
+  of monks who found the bottom would need to explain what they were for; the archivist
+  notes an institution funded to find a bottom has, institutionally, very little use for
+  one being found. Its sounding licenses and calendar are set by the Warden's seat, making
+  the Order a client of Marrow Bight — which the ferry guilds backing Mereth Calder argue
+  would make Rian Calder, as Warden, both the Order's licensor and, in sympathy, its
+  licensee. The Order's public position is that Rian's attachment is scholarly, not
+  financial. See "The Sounding Order."
 
 ## Bestiary
 
@@ -114,6 +136,12 @@ here first; when inventing something new, log it here.
   beaches on one, builds a fire, wakes to find the "island" gone along with missing hours.
   Never confirmed to harm anyone directly. Unclear if one individual or several exist;
   disputed mainly within the Sounding Order.
+- **Toll-eel** — dark, arm-length eel, slate-dark and whiskered, that gathers beneath
+  jetty pilings, most reliably beneath Kethrin toll-boxes. Jetty children swear the eels
+  rise to meet a dropped coin before it reaches bottom; no paid coin has ever been
+  recovered from a caught toll-eel (opened up, they carry gravel, shell, once a bone
+  button — never coin). Kethrin position: the eels are collection, not theft. Despised by
+  Osselwick netters for fouling night-nets.
 
 ## Tales — characters and specifics (for continuity)
 
@@ -128,6 +156,9 @@ here first; when inventing something new, log it here.
   ferrywoman **Sesskia Kess** (same Kess family as Tobler/Nessa — Kess is a Kethrin ferry
   surname, not a single-family monopoly but a common Kethrin ferry-line name). Fen
   sacrifices her grandmother's silver crook-pin into the lake during a Hush.
+- **"The Keeper of Crake Hollow"** — dovecote-keeper **Orlha** (see Bestiary, bellwren)
+  during the longest Hush on record. Minor Crake Hollow residents named: **Hara Ossett**,
+  who keeps the jetty stores; **Vantane**, an elderly neighbor.
 
 ## Naming conventions (for future consistency)
 

@@ -21,7 +21,7 @@
   --paper-hi:   #efe6cf;   /* sheet top */
   --paper-md:   #e7dabb;   /* sheet middle */
   --paper-lo:   #dbcba4;   /* sheet lower edge, aged */
-  --paper-shade:#c9b68c;   /* the sheet peeking out beneath */
+  --paper-shade:#c9b68c;   /* legacy: was the stacked-sheet shadow, retired for the rough-edge deckle; unused */
   --ink-strong: #2e2517;   /* primary text on paper (iron-gall ink) */
   --ink-soft:   #5f5138;   /* muted meta text on paper */
   --ember:      #9c5407;   /* burnt amber: headings/values on paper */
@@ -162,40 +162,57 @@ button:focus-visible,
   }
 }
 
-/* ---- The FF9 window (core component) ------------------------------------ */
+/* ---- The FF9 window (core component) ------------------------------------
+   The sheet's paint lives entirely on ::before, filtered with an SVG
+   displacement map (see the <svg class="defs-only"> in baseof.html) so the
+   rectangle's contour itself goes rough and irregular — torn/moulded paper —
+   instead of a crisp rect with a stacked second-sheet shadow. The .window
+   element keeps layout, padding and text color only. */
 
 .window {
   position: relative;
-  border: 1px solid var(--edge);
-  border-radius: 3px;
-  background:
-    var(--grain),
-    linear-gradient(168deg, var(--paper-hi), var(--paper-md) 55%, var(--paper-lo));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 250, .35),
-    inset 0 0 22px rgba(122, 96, 52, .16),
-    4px 5px 0 -2px var(--paper-shade),
-    4px 5px 0 -1px rgba(62, 48, 26, .45),
-    0 12px 28px rgba(0, 0, 0, .55),
-    8px 10px 22px rgba(0, 0, 0, .35);
+  isolation: isolate; /* keeps ::before's z-index: -1 from escaping under a sibling */
   padding: 1rem 1.25rem;
   color: var(--ink-strong);
+  --sheet: linear-gradient(168deg, var(--paper-hi), var(--paper-md) 55%, var(--paper-lo));
+  --rough: url('#rough-a');
+}
+
+.window::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid var(--edge);
+  border-radius: 3px;
+  background: var(--grain), var(--sheet);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 250, .35),
+    inset 0 0 22px rgba(122, 96, 52, .16);
+  /* The border and inset vignette ride the filtered layer (so the edge line
+     and aged shading go wavy with the deckle); the drop-shadows are applied
+     *after* the displacement, so the cast shadow follows the rough
+     silhouette rather than betraying a straight rect underneath. */
+  filter:
+    var(--rough)
+    drop-shadow(0 10px 18px rgba(0, 0, 0, .5))
+    drop-shadow(7px 9px 12px rgba(0, 0, 0, .28));
 }
 
 .window--deep {
-  background:
-    var(--grain),
-    linear-gradient(168deg, #f2ead6, #e9debf 60%, var(--paper-lo));
+  --sheet: linear-gradient(168deg, #f2ead6, #e9debf 60%, var(--paper-lo));
   padding: clamp(1.25rem, 4vw, 2.25rem) clamp(1.25rem, 5vw, 2.75rem);
 }
 
-/* Each sheet gets a tiny, distinct rotation so panels read as loose pages. */
-.help-bar        { rotate: -.35deg; }
-.command-menu    { rotate: .55deg; }
+/* Each sheet gets a tiny, distinct rotation so panels read as loose pages,
+   and a --rough variant so adjacent sheets don't share an identical deckle
+   (main reading sheets keep the default --rough-a). */
+.help-bar        { rotate: -.35deg; --rough: url('#rough-b'); }
+.command-menu    { rotate: .55deg; --rough: url('#rough-c'); }
 .roster-window,
 .list-window     { rotate: -.25deg; }
 .prose-window    { rotate: -.15deg; }
-.footer-nav      { rotate: -.4deg; }
+.footer-nav      { rotate: -.4deg; --rough: url('#rough-b'); }
 
 /* ---- Page grid ------------------------------------------------------- */
 
@@ -375,6 +392,13 @@ button:focus-visible,
     padding: 0;
   }
 
+  /* The command menu itself stops being a sheet at this width — each pill
+     (and the status readout below) becomes its own small rough-edged sheet
+     instead, so the parent's own ::before paper is switched off. */
+  .command-menu.window::before {
+    content: none;
+  }
+
   .command-menu {
     display: flex;
     flex-direction: column;
@@ -393,29 +417,37 @@ button:focus-visible,
     display: contents;
   }
 
+  /* Pill paper, same restructure as .window: paint on a filtered pseudo-
+     element rather than the pill itself. The quill cursor already owns
+     ::before on this selector, so the paper backing rides ::after instead. */
   .command-menu a {
+    position: relative;
+    isolation: isolate;
     padding: .5rem 1rem .5rem 1.9rem;
+    border-radius: 999px;
+    color: var(--ink-strong);
+  }
+
+  .command-menu a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     border: 1px solid var(--edge);
     border-radius: 999px;
     background:
       var(--grain),
       linear-gradient(168deg, var(--paper-hi), var(--paper-md) 70%);
-    box-shadow:
-      2px 3px 0 -1px var(--paper-shade),
-      2px 3px 0 rgba(62, 48, 26, .4),
-      0 4px 12px rgba(0, 0, 0, .45);
-    color: var(--ink-strong);
+    filter: url('#rough-pill') drop-shadow(2px 3px 5px rgba(0, 0, 0, .35));
   }
 
-  /* The shared selection rule uses the `background` shorthand, which would
-     wipe the pill's paper stack; re-layer the amber ink wash on top of it. */
+  /* The pill's paper now lives on ::after beneath it, so the hover/selected
+     amber ink wash is just a plain background on the pill element itself —
+     no need to re-declare the grain+gradient stack under it. */
   .command-menu a:hover,
   .command-menu a:focus-visible,
   .command-menu a[aria-current="page"] {
-    background:
-      linear-gradient(90deg, rgba(156, 84, 7, .18), rgba(156, 84, 7, .05)),
-      var(--grain),
-      linear-gradient(168deg, var(--paper-hi), var(--paper-md) 70%);
+    background: linear-gradient(90deg, rgba(156, 84, 7, .18), rgba(156, 84, 7, .05));
   }
 
   .command-menu a::before {
@@ -428,19 +460,27 @@ button:focus-visible,
   .command-menu__status {
     margin-top: 0;
     border-top: none;
+    position: relative;
+    isolation: isolate;
     display: flex;
     flex-wrap: wrap;
     gap: .35rem 1.5rem;
     padding: .6rem 1rem;
+    border-radius: 3px;
+    color: var(--ink-strong);
+  }
+
+  .command-menu__status::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     border: 1px solid var(--edge);
     border-radius: 3px;
     background:
       var(--grain),
       linear-gradient(168deg, var(--paper-hi), var(--paper-md) 70%);
-    box-shadow:
-      2px 3px 0 -1px var(--paper-shade),
-      2px 3px 0 rgba(62, 48, 26, .4),
-      0 4px 12px rgba(0, 0, 0, .45);
+    filter: url('#rough-pill') drop-shadow(2px 3px 5px rgba(0, 0, 0, .35));
   }
 
   .command-menu__status-row { gap: .5rem; }
