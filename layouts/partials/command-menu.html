@@ -1,6 +1,6 @@
 {{/*
   Command menu — Vvell (home) link, then the five sections ordered by menu_weight,
-  with the archive's status readout (location, word count, survey date) ruled off
+  with the archive's status readout (location, survey date) ruled off
   at the foot of the same sheet. Tolerant of an empty content tree.
 */}}
 {{- $page := . -}}
@@ -30,16 +30,10 @@
     </ul>
     {{- end }}
   </nav>
-  {{- $total := 0 -}}
-  {{- range site.RegularPages -}}{{- $total = add $total .WordCount -}}{{- end }}
   <dl class="command-menu__status">
     <div class="command-menu__status-row">
       <dt>Location</dt>
       <dd>Vvell &mdash; the Ring</dd>
-    </div>
-    <div class="command-menu__status-row">
-      <dt>Words</dt>
-      <dd>{{ lang.FormatNumber 0 $total }}</dd>
     </div>
     <div class="command-menu__status-row">
       <dt>Surveyed</dt>

@@ -162,13 +162,12 @@ Menu rows reserve left padding (~34px) so the quill has a home and rows don't sh
 +-----------------------------------------+--------------------+
 | ROSTER window (featured entries,        |  COMMAND window    |
 | like party-member rows):                |   > Tales          |
-|  [emblem] Title            1,240 wd     |     Bestiary       |
+|  [emblem] Title                         |     Bestiary       |
 |           Tales · summary line          |     Peoples        |
-|  [emblem] Title              680 wd     |     Politics       |
+|  [emblem] Title                         |     Politics       |
 |           Bestiary · summary line       |     The Lake       |
 |  ... (5-6 newest entries)               |  ----------------  |
 |                                         |  Location ...Ring  |
-|                                         |  Words     48,210  |
 |                                         |  Surveyed 7.7.2026 |
 +-----------------------------------------+--------------------+
 ```
@@ -177,7 +176,7 @@ Roster rows: left square **emblem tile** (36px, inline SVG per section: wave for
 claw for Bestiary, banner for Politics, quill for Tales, ring for Peoples — simple 2-color
 marks, cream on panel-dark; this tile alone keeps the old dark bevel, like an inked stamp
 block on the page), title inherits the sheet's ink, section + one-line summary beneath in
-small `--ink-soft`, word count right-aligned in `--ember` like an HP value. Whole row is the
+small `--ink-soft`. No per-entry word count in list rows. Whole row is the
 link; quill cursor + amber ink-wash highlight on hover/focus. A small "VVELL" Cinzel
 wordmark sits above the roster window or in the help bar's left edge.
 
@@ -189,7 +188,8 @@ One `.window`: title (Cinzel, amber) and summary in a ruled-off head, then the e
 ### Single entry (`layouts/_default/single.html`)
 
 Help bar shows the entry's `summary`. Prose in `.window--deep`: title (Cinzel amber),
-section + date + word count metadata line (`--ink-soft`), then body set in Alegreya,
+section + date + estimated reading time metadata line (`--ink-soft`; reading time derived
+from word count, never the raw count), then body set in Alegreya,
 `max-width: 68ch`, ~1.05rem/1.7. Below: a footer menu row — `◀ previous`, `Back to
 <section>`, `next ▶` — styled as quill-cursor menu items.
 
@@ -225,8 +225,7 @@ and as the help bar's text when its command-menu link is hovered/focused), and
 - `hugo.toml`: `title = "Vvell"`, `baseURL = "https://example.org/"`, disable taxonomies/RSS
   kinds not needed; `[markup.goldmark.renderer] unsafe = false`.
 - CSS via `resources.Get "css/menu.css" | minify | fingerprint`; same for JS.
-- Total word count: sum `.WordCount` over `site.RegularPages`; format with `lang.FormatNumber`
-  or a thousands-separator approach.
+- No word counts shown anywhere; single entries show `.ReadingTime` instead.
 - Command menu built from the five sections' `_index` pages ordered by `menu_weight`.
 
 ## Copy voice

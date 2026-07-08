@@ -6,7 +6,7 @@
       <a href="{{ .RelPermalink }}">{{ .Title }}</a>
     {{- end -}}
     {{- if .Date }} &middot; {{ .Date.Format "Jan 2, 2006" }}{{ end }}
-    &middot; {{ lang.FormatNumber 0 .WordCount }} words
+    &middot; a {{ .ReadingTime }} minute read
   </p>
   <div class="prose-body">
     {{ .Content }}

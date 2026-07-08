@@ -9,7 +9,6 @@
       {{ partial "entry-row.html" (dict
           "page" .
           "meta" (printf "%s · %s" (.Date.Format "Jan 2, 2006") .Params.summary)
-          "value" (printf "%s wd" (lang.FormatNumber 0 .WordCount))
       ) }}
     {{- else }}
       <li class="entry-row entry-row--empty">No records survive from this section yet.</li>
