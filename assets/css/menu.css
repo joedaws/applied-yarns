@@ -17,13 +17,26 @@
   --haze:       #a8b0c8;
   --ink:        #07080f;
 
+  /* Paper / ink (the windows are sheets of aged paper laid over the water) */
+  --paper-hi:   #efe6cf;   /* sheet top */
+  --paper-md:   #e7dabb;   /* sheet middle */
+  --paper-lo:   #dbcba4;   /* sheet lower edge, aged */
+  --paper-shade:#c9b68c;   /* the sheet peeking out beneath */
+  --ink-strong: #2e2517;   /* primary text on paper (iron-gall ink) */
+  --ink-soft:   #5f5138;   /* muted meta text on paper */
+  --ember:      #9c5407;   /* burnt amber: headings/values on paper */
+  --ember-hot:  #7c3f03;   /* hover/selected intensification on paper */
+  --edge:       rgba(62, 48, 26, .55);  /* paper edge line */
+  --rule:       rgba(78, 60, 30, .3);   /* row separators, like ledger rules */
+  --grain:      url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='300'%20height='300'%3E%3Cfilter%20id='p'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.9'%20numOctaves='2'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20values='0%200%200%200%200.42%200%200%200%200%200.35%200%200%200%200%200.22%200%200%200%200.05%200'/%3E%3C/filter%3E%3Crect%20width='300'%20height='300'%20filter='url(%23p)'/%3E%3C/svg%3E");
+
   /* Fonts */
   --font-prose:   'Alegreya', Georgia, 'Times New Roman', serif;
   --font-ui:      'Alegreya Sans', 'Segoe UI', Arial, sans-serif;
   --font-display: 'Cinzel', Georgia, serif;
 
-  /* Glove cursor, as a data-URI SVG (cream mitten, ink outline). */
-  --glove: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cg%20fill='%23efe6d0'%20stroke='%2307080f'%20stroke-width='1.6'%20stroke-linejoin='round'%3E%3Cellipse%20cx='6'%20cy='6.5'%20rx='3'%20ry='4'/%3E%3Crect%20x='2'%20y='7'%20width='13'%20height='11'%20rx='5'/%3E%3Crect%20x='12'%20y='9.5'%20width='9'%20height='6'%20rx='3'/%3E%3C/g%3E%3C/svg%3E");
+  /* Quill cursor, as a data-URI SVG (cream feather, ink outline, nib toward the label). */
+  --quill: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2036%2036'%3E%3Cg%20fill='%23efe6d0'%20stroke='%2307080f'%20stroke-width='2'%20stroke-linejoin='round'%20stroke-linecap='round'%3E%3Cpath%20d='M9%206%20C16%208%2025%2015%2028%2027%20L24%2029%20C16%2022%2011%2015%209%206%20Z'/%3E%3Cpath%20d='M28%2027%20L30%2031'%20stroke-width='2.2'/%3E%3Cpath%20d='M22%2020%20L26%2022'%20stroke-width='1.7'/%3E%3Cpath%20d='M18%2015%20L22%2017'%20stroke-width='1.7'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 /* ---- Reset ---------------------------------------------------------- */
@@ -50,15 +63,9 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 a { color: inherit; }
 img, svg { max-width: 100%; display: block; }
 
-/* All panel text gets the FF9 drop shadow. */
-.window,
-.help-bar,
-.wordmark,
-.entry-row__link,
-.footer-nav a,
-.status-window,
-.location-window,
-.page-title {
+/* The wordmark sits on the dark water and keeps FF9's drop shadow.
+   Paper text (everything on a .window sheet) is flat ink — no shadow. */
+.wordmark {
   text-shadow: 1px 1px 0 rgba(7, 8, 15, .55);
 }
 
@@ -102,45 +109,96 @@ button:focus-visible,
   border-radius: 4px;
 }
 
+.window a:focus-visible,
+.window button:focus-visible {
+  outline-color: var(--ink-strong);
+}
+
 /* ---- Page background (signature, part 1) -------------------------------- */
 
 .bg-rings {
   position: fixed;
   inset: 0;
   z-index: -1;
+  overflow: hidden;
   background:
-    repeating-radial-gradient(circle at 50% 38%, transparent 0 88px, rgba(140, 170, 200, .045) 88px 90px),
-    radial-gradient(ellipse at 50% 30%, var(--abyss-2), var(--abyss) 70%);
-  background-attachment: fixed;
+    radial-gradient(55rem 32rem at 12% 0%, rgba(245, 168, 51, .075), transparent 68%),
+    repeating-radial-gradient(circle at 50% 38%, transparent 0 88px, rgba(140, 170, 200, .06) 88px 90px),
+    radial-gradient(ellipse at 50% 30%, #101d33, var(--abyss) 72%);
 }
 
-@media (max-width: 879px) {
-  .bg-rings {
-    background-attachment: scroll;
+/* Two ripples widening across the still water, staggered. */
+.bg-rings::before,
+.bg-rings::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  width: 130vmax;
+  height: 130vmax;
+  margin: -65vmax 0 0 -65vmax;
+  border-radius: 50%;
+  border: 1.5px solid rgba(150, 180, 210, .14);
+  opacity: 0;
+  transform: scale(.05);
+  animation: ripple 16s linear infinite;
+}
+
+.bg-rings::after {
+  animation-delay: 8s;
+}
+
+@keyframes ripple {
+  0%   { transform: scale(.05); opacity: 0; }
+  10%  { opacity: .5; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-rings::before,
+  .bg-rings::after {
+    animation: none;
+    opacity: 0;
   }
 }
 
 /* ---- The FF9 window (core component) ------------------------------------ */
 
 .window {
-  border: 3px solid transparent;
-  border-radius: 10px;
+  position: relative;
+  border: 1px solid var(--edge);
+  border-radius: 3px;
   background:
-    linear-gradient(170deg, var(--panel-hi), var(--panel-md) 45%, var(--panel-lo)) padding-box,
-    linear-gradient(180deg, #d8dbea, #6b7089 40%, #454a61) border-box;
+    var(--grain),
+    linear-gradient(168deg, var(--paper-hi), var(--paper-md) 55%, var(--paper-lo));
   box-shadow:
-    0 0 0 1px var(--ink),
-    inset 0 0 0 1px rgba(16, 18, 31, .8),
-    0 6px 24px rgba(0, 0, 0, .5);
+    inset 0 1px 0 rgba(255, 255, 250, .35),
+    inset 0 0 22px rgba(122, 96, 52, .16),
+    4px 5px 0 -2px var(--paper-shade),
+    4px 5px 0 -1px rgba(62, 48, 26, .45),
+    0 12px 28px rgba(0, 0, 0, .55),
+    8px 10px 22px rgba(0, 0, 0, .35);
   padding: 1rem 1.25rem;
+  color: var(--ink-strong);
 }
 
 .window--deep {
   background:
-    linear-gradient(170deg, var(--panel-md), var(--panel-lo) 55%, #2c303f) padding-box,
-    linear-gradient(180deg, #d8dbea, #6b7089 40%, #454a61) border-box;
+    var(--grain),
+    linear-gradient(168deg, #f2ead6, #e9debf 60%, var(--paper-lo));
   padding: clamp(1.25rem, 4vw, 2.25rem) clamp(1.25rem, 5vw, 2.75rem);
 }
+
+/* Each sheet gets a tiny, distinct rotation so panels read as loose pages. */
+.help-bar        { rotate: -.35deg; }
+.command-menu    { rotate: .55deg; }
+.status-window   { rotate: -.5deg; }
+.roster-window,
+.list-window     { rotate: -.25deg; }
+.header-window   { rotate: .3deg; }
+.location-window { rotate: .8deg; }
+.prose-window    { rotate: -.15deg; }
+.footer-nav      { rotate: -.4deg; }
 
 /* ---- Page grid ------------------------------------------------------- */
 
@@ -160,10 +218,31 @@ button:focus-visible,
   padding: clamp(.9rem, 3vw, 2rem);
 }
 
-.help-bar-wrap  { grid-area: help; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-.command-menu   { grid-area: nav; align-self: start; }
-.main-col       { grid-area: main; display: flex; flex-direction: column; gap: clamp(.9rem, 2.5vw, 1.5rem); min-width: 0; }
-.status-window  { grid-area: status; align-self: start; }
+.help-bar-wrap  { grid-area: help; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; z-index: 4; }
+.command-menu   { grid-area: nav; align-self: start; z-index: 3; }
+.main-col       { grid-area: main; display: flex; flex-direction: column; gap: clamp(.9rem, 2.5vw, 1.5rem); min-width: 0; z-index: 1; }
+.status-window  { grid-area: status; align-self: start; z-index: 2; }
+
+/* Sheets overlap like loose records on a desk. Grid/flex items accept
+   z-index without position, and the rotations create stacking contexts.
+   The top-of-page pulls are desktop-only; below 880px the single column
+   would make them collide with the pill nav. */
+@media (min-width: 880px) {
+  .help-bar-wrap { margin-bottom: -1.1rem; }
+  .command-menu  { margin-left: -1.6rem; }
+  .status-window { margin-top: -.9rem; }
+}
+
+.location-window {
+  margin-top: -.8rem;
+  align-self: flex-start;
+  z-index: 2;
+}
+
+.footer-nav {
+  margin-top: -1rem;
+  z-index: 2;
+}
 
 @media (max-width: 879px) {
   .page-grid {
@@ -174,6 +253,9 @@ button:focus-visible,
       "main"
       "status";
   }
+
+  .location-window { margin-top: -.5rem; }
+  .footer-nav      { margin-top: -.5rem; }
 }
 
 /* ---- Help bar & wordmark ----------------------------------------------- */
@@ -204,14 +286,14 @@ button:focus-visible,
 }
 
 #help-bar {
-  color: var(--haze);
+  color: var(--ink-soft);
   font-size: .95rem;
   overflow-wrap: break-word;
 }
 
-/* ---- Menu rows: glove cursor + selection highlight ---------------------
+/* ---- Menu rows: quill cursor + selection highlight ---------------------
    Shared by the command menu, entry rows (roster/list), and footer nav.
-   Rows reserve left padding so the glove has a home and rows don't shift. */
+   Rows reserve left padding so the quill has a home and rows don't shift. */
 
 .command-menu a,
 .entry-row__link,
@@ -223,7 +305,7 @@ button:focus-visible,
   padding: .55rem .75rem .55rem 34px;
   border-radius: 6px;
   text-decoration: none;
-  color: var(--bone);
+  color: inherit;
 }
 
 .command-menu a::before,
@@ -236,7 +318,7 @@ button:focus-visible,
   width: 22px;
   height: 22px;
   margin-top: -11px;
-  background-image: var(--glove);
+  background-image: var(--quill);
   background-repeat: no-repeat;
   background-size: contain;
   opacity: 0;
@@ -251,7 +333,7 @@ button:focus-visible,
 .entry-row__link:focus-visible,
 .footer-nav a:hover,
 .footer-nav a:focus-visible {
-  background: linear-gradient(90deg, rgba(255, 255, 255, .14), transparent);
+  background: linear-gradient(90deg, rgba(156, 84, 7, .14), transparent);
 }
 
 .command-menu a:hover::before,
@@ -262,10 +344,10 @@ button:focus-visible,
 .footer-nav a:hover::before,
 .footer-nav a:focus-visible::before {
   opacity: 1;
-  animation: glove-bob .6s ease-in-out infinite alternate;
+  animation: quill-bob .6s ease-in-out infinite alternate;
 }
 
-@keyframes glove-bob {
+@keyframes quill-bob {
   from { transform: translateX(0); }
   to   { transform: translateX(3px); }
 }
@@ -289,18 +371,18 @@ button:focus-visible,
 .command-menu a[aria-current="page"] .menu-label,
 .footer-nav a:hover .menu-label,
 .footer-nav a:focus-visible .menu-label {
-  color: var(--lamp-light);
+  color: var(--ember-hot);
 }
 
 .entry-row__link:hover .entry-row__title,
 .entry-row__link:focus-visible .entry-row__title {
-  color: var(--lamp-light);
+  color: var(--ember-hot);
 }
 
 /* ---- Command menu ------------------------------------------------------- */
 
 .command-menu__home {
-  border-bottom: 1px solid rgba(7, 8, 15, .5);
+  border-bottom: 1px solid var(--rule);
   margin-bottom: .35rem;
   padding-bottom: .35rem;
 }
@@ -332,14 +414,27 @@ button:focus-visible,
 
   .command-menu a {
     padding: .5rem 1rem .5rem 1.9rem;
-    border: 3px solid transparent;
+    border: 1px solid var(--edge);
     border-radius: 999px;
     background:
-      linear-gradient(170deg, var(--panel-hi), var(--panel-md) 45%, var(--panel-lo)) padding-box,
-      linear-gradient(180deg, #d8dbea, #6b7089 40%, #454a61) border-box;
+      var(--grain),
+      linear-gradient(168deg, var(--paper-hi), var(--paper-md) 70%);
     box-shadow:
-      0 0 0 1px var(--ink),
-      0 3px 10px rgba(0, 0, 0, .4);
+      2px 3px 0 -1px var(--paper-shade),
+      2px 3px 0 rgba(62, 48, 26, .4),
+      0 4px 12px rgba(0, 0, 0, .45);
+    color: var(--ink-strong);
+  }
+
+  /* The shared selection rule uses the `background` shorthand, which would
+     wipe the pill's paper stack; re-layer the amber ink wash on top of it. */
+  .command-menu a:hover,
+  .command-menu a:focus-visible,
+  .command-menu a[aria-current="page"] {
+    background:
+      linear-gradient(90deg, rgba(156, 84, 7, .18), rgba(156, 84, 7, .05)),
+      var(--grain),
+      linear-gradient(168deg, var(--paper-hi), var(--paper-md) 70%);
   }
 
   .command-menu a::before {
@@ -366,13 +461,13 @@ button:focus-visible,
 
 .status-window dt,
 .location-window__label {
-  color: var(--haze);
+  color: var(--ink-soft);
   font-size: .85rem;
 }
 
 .status-window dd,
 .location-window__value {
-  color: var(--lamp);
+  color: var(--ember);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -386,7 +481,7 @@ button:focus-visible,
 .roster-window__title,
 .list-window .page-title {
   font-family: var(--font-display);
-  color: var(--lamp);
+  color: var(--ember);
   letter-spacing: .08em;
   text-transform: uppercase;
   font-size: 1rem;
@@ -395,12 +490,12 @@ button:focus-visible,
 
 .roster-window__list li + li,
 .list-window__list li + li {
-  border-top: 1px solid rgba(7, 8, 15, .45);
+  border-top: 1px solid var(--rule);
 }
 
 .entry-row--empty {
   padding: .6rem .75rem;
-  color: var(--haze);
+  color: var(--ink-soft);
   font-style: italic;
 }
 
@@ -431,7 +526,7 @@ button:focus-visible,
 
 .entry-row__title {
   font-weight: 700;
-  color: var(--bone);
+  color: inherit;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -439,7 +534,7 @@ button:focus-visible,
 }
 
 .entry-row__meta {
-  color: var(--haze);
+  color: var(--ink-soft);
   font-size: .82rem;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -448,7 +543,7 @@ button:focus-visible,
 
 .entry-row__value {
   flex: 0 0 auto;
-  color: var(--lamp);
+  color: var(--ember);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -460,32 +555,32 @@ button:focus-visible,
 
 .page-title {
   font-family: var(--font-display);
-  color: var(--lamp);
+  color: var(--ember);
   letter-spacing: .1em;
   font-size: clamp(1.4rem, 1.1rem + 2vw, 2rem);
   margin-bottom: .35rem;
 }
 
 .section-summary {
-  color: var(--haze);
+  color: var(--ink-soft);
 }
 
 /* ---- Prose (single entry) -------------------------------------------------- */
 
 .prose-meta {
-  color: var(--haze);
+  color: var(--ink-soft);
   font-size: .9rem;
   margin-bottom: 1.5rem;
 }
 
 .prose-meta a {
-  color: var(--haze);
+  color: var(--ink-soft);
   text-decoration: underline;
 }
 
 .prose-meta a:hover,
 .prose-meta a:focus-visible {
-  color: var(--lamp-light);
+  color: var(--ember-hot);
 }
 
 .prose-body {
@@ -493,13 +588,13 @@ button:focus-visible,
   font-size: 1.05rem;
   line-height: 1.7;
   max-width: 68ch;
-  color: var(--bone);
+  color: var(--ink-strong);
 }
 
 .prose-body p { margin: 0 0 1.1em; }
 .prose-body p:last-child { margin-bottom: 0; }
 .prose-body em, .prose-body i { font-style: italic; }
-.prose-body strong, .prose-body b { color: var(--lamp-light); }
+.prose-body strong, .prose-body b { color: var(--ember); }
 
 /* ---- Footer nav (prev / up / next) ---------------------------------------- */
 
@@ -522,7 +617,7 @@ button:focus-visible,
 .footer-nav__disabled {
   display: block;
   padding: .55rem .75rem .55rem 34px;
-  color: var(--haze);
+  color: var(--ink-soft);
   opacity: .5;
 }
 

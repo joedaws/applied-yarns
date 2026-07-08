@@ -2,8 +2,9 @@
 
 A static site (Hugo, v0.163 extended) that is a fiction archive for the world of **Vvell**,
 presented as a faithful homage to the **Final Fantasy IX menu system**. Every page is a
-game-menu screen: beveled gradient window panels over a dark water background, a help bar
-up top, a command menu, and a pointing glove cursor on the selected row.
+game-menu screen: sheets of aged paper (ink text on cream) laid over a dark, softly rippling
+water background, a help bar up top, a command menu, and the archivist's quill cursor on the
+selected row.
 
 Content is plain Markdown + frontmatter so the SSG can be swapped later; only `layouts/`
 and `assets/` are Hugo-specific.
@@ -18,64 +19,126 @@ and `assets/` are Hugo-specific.
 
 ## Design tokens
 
-Palette (FF9 gray-blue, tinted toward deep lakewater):
+Palette (FF9 gray-blue, tinted toward deep lakewater — dark-background chrome only):
 
 | token        | value                         | use |
 |--------------|-------------------------------|-----|
 | `--abyss`    | `#070a14`                     | page background base |
-| `--abyss-2`  | `#0d1526`                     | page background center glow |
-| `--panel-hi` | `#5e6480`                     | window gradient top |
-| `--panel-md` | `#4a4f66`                     | window gradient middle |
-| `--panel-lo` | `#3b4056`                     | window gradient bottom |
-| `--bone`     | `#f1e9d6`                     | primary text (cream) |
-| `--lamp`     | `#f5a833` (light `#ffc45e`)   | amber: values, selected labels, headings |
-| `--haze`     | `#a8b0c8`                     | muted labels, metadata |
-| `--ink`      | `#07080f`                     | outlines, text shadows |
+| `--abyss-2`  | `#0d1526`                     | page background center glow (legacy; background now blends toward `#101d33`) |
+| `--panel-hi` | `#5e6480`                     | (legacy window gradient top, unused by `.window` now) |
+| `--panel-md` | `#4a4f66`                     | still used by the dark `.entry-row__emblem` stamp tile |
+| `--panel-lo` | `#3b4056`                     | still used by the dark `.entry-row__emblem` stamp tile |
+| `--bone`     | `#f1e9d6`                     | primary text on **dark** backgrounds only (wordmark, skip link) |
+| `--lamp`     | `#f5a833` (light `#ffc45e`)   | amber on **dark** backgrounds only (wordmark hover, global focus outline) |
+| `--haze`     | `#a8b0c8`                     | (legacy muted label on dark backgrounds; unused now that panels are paper) |
+| `--ink`      | `#07080f`                     | outlines, skip-link background |
 
-Type (Google Fonts, `font-display: swap`, real fallback stacks):
+Paper / ink (the windows themselves — sheets of aged paper laid over the water):
+
+| token           | value                        | use |
+|-----------------|------------------------------|-----|
+| `--paper-hi`    | `#efe6cf`                    | sheet gradient top |
+| `--paper-md`    | `#e7dabb`                    | sheet gradient middle |
+| `--paper-lo`    | `#dbcba4`                    | sheet gradient lower edge, aged |
+| `--paper-shade` | `#c9b68c`                    | the sheet peeking out beneath (stacked-page shadow) |
+| `--ink-strong`  | `#2e2517`                    | primary text on paper (iron-gall ink) |
+| `--ink-soft`    | `#5f5138`                    | muted meta text on paper (labels, dates, summaries) |
+| `--ember`       | `#9c5407`                    | burnt amber: headings/values on paper |
+| `--ember-hot`   | `#7c3f03`                    | hover/selected intensification on paper |
+| `--edge`        | `rgba(62,48,26,.55)`         | paper edge line (border) |
+| `--rule`        | `rgba(78,60,30,.3)`          | row separators, like ledger rules |
+| `--grain`       | SVG fractal-noise data-URI   | paper fiber texture, layered under the sheet gradient |
+
+Type (Bunny Fonts, `font-display: swap`, real fallback stacks):
 - **Prose**: Alegreya (400/500/700 + italic) — literary book face, this is a fiction archive.
 - **UI/menu**: Alegreya Sans (400/500/700).
 - **Wordmark & big headings**: Cinzel (600) — "VVELL" only in the wordmark and page titles, with wide letterspacing.
 
-All text on panels gets `text-shadow: 1px 1px 0 rgba(7,8,15,.55)` (FF9 text drop shadow).
+The FF9 text drop shadow now applies only to the **wordmark**, which still sits directly on
+the dark water (`text-shadow: 1px 1px 0 rgba(7,8,15,.55)`). Text on the paper windows is flat
+ink — no drop shadow; paper doesn't need one.
 
 ## The FF9 window (core component `.window`)
 
-Layered bevel, done with a border-gradient trick:
+The window is now a sheet of aged paper laid over the dark water: a cream-to-tan gradient
+with an SVG fractal-noise grain layered underneath for paper fiber, a thin warm edge line,
+stacked-sheet offset shadows (as if another sheet peeks out beneath it), and a faint aged-edge
+inset vignette. Each sheet also carries a sub-degree `rotate` (via the standalone `rotate`
+property, not `transform`) so the panels read as loose, individually-placed records rather
+than a rigid grid — up to `~.8deg` on the location window; e.g. the command menu leans
+`.55deg`, the status window `-.5deg`.
 
 ```css
 .window {
-  border: 3px solid transparent;
-  border-radius: 10px;
+  position: relative;
+  border: 1px solid var(--edge);
+  border-radius: 3px;
   background:
-    linear-gradient(170deg, var(--panel-hi), var(--panel-md) 45%, var(--panel-lo)) padding-box,
-    linear-gradient(180deg, #d8dbea, #6b7089 40%, #454a61) border-box;
+    var(--grain),
+    linear-gradient(168deg, var(--paper-hi), var(--paper-md) 55%, var(--paper-lo));
   box-shadow:
-    0 0 0 1px var(--ink),
-    inset 0 0 0 1px rgba(16,18,31,.8),
-    0 6px 24px rgba(0,0,0,.5);
+    inset 0 1px 0 rgba(255, 255, 250, .35),
+    inset 0 0 22px rgba(122, 96, 52, .16),
+    4px 5px 0 -2px var(--paper-shade),
+    4px 5px 0 -1px rgba(62, 48, 26, .45),
+    0 12px 28px rgba(0, 0, 0, .55),
+    8px 10px 22px rgba(0, 0, 0, .35);
+  padding: 1rem 1.25rem;
+  color: var(--ink-strong);
 }
 ```
 
-Variant `.window--deep` (for prose panels): slightly darker gradient, more padding.
+**Overlap.** The sheets genuinely overlap each other, like loose records on a desk: negative
+margins pull adjacent panels across each other, and a plain `z-index` on the grid/flex items
+sets the pile order — help bar (4) lies over the command menu (3), which lies over the status
+window (2), all above the main column (1); the location window and footer nav (2) ride up over
+the main sheet's lower edge. Grid/flex items accept `z-index` without `position`, and the
+rotations already create stacking contexts. The top-of-page pulls (`.help-bar-wrap`,
+`.command-menu`, `.status-window`) apply only at ≥880px — in the single mobile column they'd
+collide with the pill nav — while the location/footer overlaps stay at all widths, softened
+to `-.5rem` below 880px. The final `8px 10px 22px` layer of the box-shadow is the cast shadow
+that sells the stack where edges cross.
+
+Variant `.window--deep` (for prose panels): brighter reading-sheet gradient
+(`#f2ead6` → `#e9debf` → `--paper-lo`), same border/shadow, more padding.
+
+Mobile command-menu pills (below 880px) get the same paper treatment at pill scale: 1px
+`--edge` border, grained cream-to-tan gradient, and a small stacked-shade + drop shadow in
+place of the old beveled pill. A hovered/selected pill re-declares its full background with
+the amber ink wash layered on top of the paper grain+gradient stack (the shared selection
+rule's `background` shorthand would otherwise wipe the paper out from under it).
 
 ## Page background (signature, part 1)
 
-Deep-water radial: `radial-gradient(ellipse at 50% 30%, var(--abyss-2), var(--abyss) 70%)`,
+Deep-water radial: `radial-gradient(ellipse at 50% 30%, #101d33, var(--abyss) 72%)`,
 overlaid with **faint concentric depth rings** — the circular lake as a sounding chart —
-via `repeating-radial-gradient(circle at 50% 38%, transparent 0 88px, rgba(140,170,200,.045) 88px 90px)`.
-Fixed attachment on desktop. Subtle; must never fight the panels.
+via `repeating-radial-gradient(circle at 50% 38%, transparent 0 88px, rgba(140,170,200,.06) 88px 90px)`.
+Topmost in the stack, a faint **lamplight glow**:
+`radial-gradient(55rem 32rem at 12% 0%, rgba(245,168,51,.075), transparent 68%)` — warm amber
+seeping in from the top-left corner where the VVELL wordmark sits, as if the records are lit
+by the archivist's lamp. It warms the dark water toward the paper without brightening it.
+The element is `position: fixed`, so it never needs `background-attachment` tricks on mobile.
 
-## Glove cursor (signature, part 2)
+Layered on top: two **staggered expanding ripple rings** (`.bg-rings::before`/`::after`), thin
+low-opacity circles (`rgba(150,180,210,.14)`) that scale from `.05` to `1` and fade out over a
+16s linear loop, the second delayed 8s behind the first — as if something disturbs the still
+water at a slow, steady interval. Disabled (`animation: none; opacity: 0`) under
+`prefers-reduced-motion: reduce`. Subtle; must never fight the panels.
 
-FF9's pointing glove, as an inline SVG data-URI on `::before` of menu rows on
-`:hover`, `:focus-visible`, and `[aria-current="page"]`. Cream `#efe6d0` mitten pointing
-right, dark `#07080f` outline, ~22px, slight drop shadow. Gentle 0.6s alternate `translateX(0→3px)`
-bob animation, disabled under `prefers-reduced-motion`. Rows also get FF9's selection
-treatment: a soft horizontal highlight bar `linear-gradient(90deg, rgba(255,255,255,.14), transparent)`
-and the label turns `--lamp-light`.
+## Quill cursor (signature, part 2)
 
-Menu rows reserve left padding (~34px) so the glove has a home and rows don't shift.
+The archivist's quill rests beside the selected row, as an inline SVG data-URI (`--quill`)
+on `::before` of menu rows on `:hover`, `:focus-visible`, and `[aria-current="page"]`.
+Cream `#efe6d0` feather with a dark `#07080f` ink outline, plume upper-left, nib pointing
+down-right at the row's label (mirrored from the Tales emblem so it aims at the text),
+~22px, slight drop shadow. Same gentle 0.6s alternate `translateX(0→3px)` bob animation
+(`quill-bob`), disabled under `prefers-reduced-motion`. It replaced the FF9 pointing glove
+when the panels became paper — a quill beside a ledger row reads truer than a glove on
+parchment. Rows also get the selection treatment, adapted for paper: a soft horizontal
+amber ink wash `linear-gradient(90deg, rgba(156,84,7,.14), transparent)` and the label
+turns `--ember-hot`.
+
+Menu rows reserve left padding (~34px) so the quill has a home and rows don't shift.
 
 ## Layouts
 
@@ -89,7 +152,7 @@ Menu rows reserve left padding (~34px) so the glove has a home and rows don't sh
   window**: total site word count styled like a Gil readout (`48,210 words`) and today's
   build date.
 - Bottom-left (home) / bottom (other pages): small **location window**: `Location` label in
-  `--haze`, value `Vvell — the Ring` in `--lamp`.
+  `--ink-soft`, value `Vvell — the Ring` in `--ember`.
 - Skip link, visible `:focus-visible`, semantic landmarks (`nav`, `main`).
 
 ### Home (`layouts/home.html`) — the FF9 main menu
@@ -113,10 +176,11 @@ Menu rows reserve left padding (~34px) so the glove has a home and rows don't sh
 
 Roster rows: left square **emblem tile** (36px, inline SVG per section: wave for Lake,
 claw for Bestiary, banner for Politics, quill for Tales, ring for Peoples — simple 2-color
-marks, cream on panel-dark), title in `--bone`, section + one-line summary beneath in
-small `--haze`, word count right-aligned in `--lamp` like an HP value. Whole row is the
-link; glove cursor + highlight on hover/focus. A small "VVELL" Cinzel wordmark sits above
-the roster window or in the help bar's left edge.
+marks, cream on panel-dark; this tile alone keeps the old dark bevel, like an inked stamp
+block on the page), title inherits the sheet's ink, section + one-line summary beneath in
+small `--ink-soft`, word count right-aligned in `--ember` like an HP value. Whole row is the
+link; quill cursor + amber ink-wash highlight on hover/focus. A small "VVELL" Cinzel
+wordmark sits above the roster window or in the help bar's left edge.
 
 ### Section list (`layouts/_default/list.html`)
 
@@ -126,9 +190,9 @@ Section title (Cinzel, amber) in a shallow header window, then a `.window` of en
 ### Single entry (`layouts/_default/single.html`)
 
 Help bar shows the entry's `summary`. Prose in `.window--deep`: title (Cinzel amber),
-section + date + word count metadata line (`--haze`), then body set in Alegreya,
+section + date + word count metadata line (`--ink-soft`), then body set in Alegreya,
 `max-width: 68ch`, ~1.05rem/1.7. Below: a footer menu row — `◀ previous`, `Back to
-<section>`, `next ▶` — styled as glove-cursor menu items.
+<section>`, `next ▶` — styled as quill-cursor menu items.
 
 ### Responsive
 
