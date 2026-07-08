@@ -65,8 +65,8 @@ with an SVG fractal-noise grain layered underneath for paper fiber, a thin warm 
 stacked-sheet offset shadows (as if another sheet peeks out beneath it), and a faint aged-edge
 inset vignette. Each sheet also carries a sub-degree `rotate` (via the standalone `rotate`
 property, not `transform`) so the panels read as loose, individually-placed records rather
-than a rigid grid — up to `~.8deg` on the location window; e.g. the command menu leans
-`.55deg`, the status window `-.5deg`.
+than a rigid grid — up to `.55deg` on the command menu; e.g. the list sheets lean
+`-.25deg`, the footer nav `-.4deg`.
 
 ```css
 .window {
@@ -88,16 +88,12 @@ than a rigid grid — up to `~.8deg` on the location window; e.g. the command me
 }
 ```
 
-**Overlap.** The sheets genuinely overlap each other, like loose records on a desk: negative
-margins pull adjacent panels across each other, and a plain `z-index` on the grid/flex items
-sets the pile order — help bar (4) lies over the command menu (3), which lies over the status
-window (2), all above the main column (1); the location window and footer nav (2) ride up over
-the main sheet's lower edge. Grid/flex items accept `z-index` without `position`, and the
-rotations already create stacking contexts. The top-of-page pulls (`.help-bar-wrap`,
-`.command-menu`, `.status-window`) apply only at ≥880px — in the single mobile column they'd
-collide with the pill nav — while the location/footer overlaps stay at all widths, softened
-to `-.5rem` below 880px. The final `8px 10px 22px` layer of the box-shadow is the cast shadow
-that sells the stack where edges cross.
+**Overlap.** The top-of-page sheets sit clear of one another now — only the **footer nav**
+still rides up over the main sheet's lower edge, via a negative margin (`-1rem`, softened to
+`-.5rem` below 880px) and a `z-index` of 2 over the main column's 1. Grid/flex items accept
+`z-index` without `position`, and the rotations already create stacking contexts, so the
+footer nav's corner still reads as a page laid across the sheet beneath it. The final
+`8px 10px 22px` layer of the box-shadow is the cast shadow that sells that overlap.
 
 Variant `.window--deep` (for prose panels): brighter reading-sheet gradient
 (`#f2ead6` → `#e9debf` → `--paper-lo`), same border/shadow, more padding.
@@ -127,16 +123,18 @@ water at a slow, steady interval. Disabled (`animation: none; opacity: 0`) under
 
 ## Quill cursor (signature, part 2)
 
-The archivist's quill rests beside the selected row, as an inline SVG data-URI (`--quill`)
-on `::before` of menu rows on `:hover`, `:focus-visible`, and `[aria-current="page"]`.
-Cream `#efe6d0` feather with a dark `#07080f` ink outline, plume upper-left, nib pointing
+The archivist's quill rests beside the row under the pointer, as an inline SVG data-URI
+(`--quill`) on `::before` of menu rows on `:hover` and `:focus-visible` only. Cream
+`#efe6d0` feather with a dark `#07080f` ink outline, plume upper-left, nib pointing
 down-right at the row's label (mirrored from the Tales emblem so it aims at the text),
 ~22px, slight drop shadow. Same gentle 0.6s alternate `translateX(0→3px)` bob animation
 (`quill-bob`), disabled under `prefers-reduced-motion`. It replaced the FF9 pointing glove
 when the panels became paper — a quill beside a ledger row reads truer than a glove on
 parchment. Rows also get the selection treatment, adapted for paper: a soft horizontal
 amber ink wash `linear-gradient(90deg, rgba(156,84,7,.14), transparent)` and the label
-turns `--ember-hot`.
+turns `--ember-hot`. `[aria-current="page"]` gets the ink wash and a bold `--ember-hot`
+label too, but not the quill — the quill belongs to the hand doing the pointing, not to
+the page already settled on; the active row should read as arrived, not still bobbing.
 
 Menu rows reserve left padding (~34px) so the quill has a home and rows don't shift.
 
@@ -145,14 +143,15 @@ Menu rows reserve left padding (~34px) so the quill has a home and rows don't sh
 ### Base chrome (every page)
 
 - Top: **help bar** — a shallow full-width `.window` containing one line of muted text
-  (`#help-bar`). Default text comes from the page's `summary`/section description.
-- Right column (desktop ≥ 880px): the **command menu** `.window` — vertical list:
+  (`#help-bar`). Default text is the archivist's line on home and section screens
+  ("Select a record. The lake keeps the rest." / "The archive is quiet here.") and a
+  single entry's own `summary` on entry pages, so the line never just repeats a summary
+  already shown in the list head above. Hover/focus of a `data-help` element swaps it.
+- Right column (desktop ≥ 880px): a single **command menu** `.window` — vertical list:
   Tales / Bestiary / Peoples / Politics / The Lake, plus a small separated "Vvell" (home)
-  entry at top. `aria-current="page"` on the active section. Below it, a small **status
-  window**: total site word count styled like a Gil readout (`48,210 words`) and today's
-  build date.
-- Bottom-left (home) / bottom (other pages): small **location window**: `Location` label in
-  `--ink-soft`, value `Vvell — the Ring` in `--ember`.
+  entry at top, `aria-current="page"` on the active section — with the archive's **status
+  readout** ruled off at the foot of the same sheet: `Location` (`Vvell — the Ring`),
+  `Words` (a Gil-readout-style total, `48,210`), and `Surveyed` (today's build date).
 - Skip link, visible `:focus-visible`, semantic landmarks (`nav`, `main`).
 
 ### Home (`layouts/home.html`) — the FF9 main menu
@@ -167,11 +166,11 @@ Menu rows reserve left padding (~34px) so the quill has a home and rows don't sh
 |           Tales · summary line          |     Peoples        |
 |  [emblem] Title              680 wd     |     Politics       |
 |           Bestiary · summary line       |     The Lake       |
-|  ... (5-6 newest entries)               +--------------------+
-+----------------------+                  |  STATUS window     |
-| LOCATION window      |                  |  Words   48,210    |
-| Vvell — the Ring     |                  |  Surveyed 7.7.2026 |
-+----------------------+------------------+--------------------+
+|  ... (5-6 newest entries)               |  ----------------  |
+|                                         |  Location ...Ring  |
+|                                         |  Words     48,210  |
+|                                         |  Surveyed 7.7.2026 |
++-----------------------------------------+--------------------+
 ```
 
 Roster rows: left square **emblem tile** (36px, inline SVG per section: wave for Lake,
@@ -184,8 +183,8 @@ wordmark sits above the roster window or in the help bar's left edge.
 
 ### Section list (`layouts/_default/list.html`)
 
-Section title (Cinzel, amber) in a shallow header window, then a `.window` of entry rows
-(same row anatomy as roster, dates shown small). Command menu persists right.
+One `.window`: title (Cinzel, amber) and summary in a ruled-off head, then the entry rows
+(same row anatomy as roster, dates shown small) beneath. Command menu persists right.
 
 ### Single entry (`layouts/_default/single.html`)
 
@@ -217,8 +216,9 @@ date: 2026-03-14
 ```
 
 Sections under `content/`: `tales/`, `bestiary/`, `peoples/`, `politics/`, `lake/`.
-Each has an `_index.md` with `title`, `summary` (used as the section's help-bar text and
-list-page intro), and `menu_weight` for command-menu order (Tales 1 … The Lake 5).
+Each has an `_index.md` with `title`, `summary` (used as the section's list-page intro,
+and as the help bar's text when its command-menu link is hovered/focused), and
+`menu_weight` for command-menu order (Tales 1 … The Lake 5).
 
 ## Hugo specifics
 

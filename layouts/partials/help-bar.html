@@ -1,17 +1,19 @@
 {{/*
   Help bar header — the VVELL wordmark at the left edge, plus the shallow window
   of muted text (#help-bar) that JS updates on hover/focus of data-help elements.
+  Default text: a single entry page shows its own summary; home and section
+  pages (which already show their summary elsewhere) get the archivist's line.
 */}}
 <header class="help-bar-wrap">
   <p class="wordmark"><a href="{{ "/" | relLangURL }}">Vvell</a></p>
   <div class="window help-bar">
     <p id="help-bar">
-      {{- if .IsHome -}}
-        Select a record. The lake keeps the rest.
-      {{- else if .Params.summary -}}
+      {{- if and .IsPage .Params.summary -}}
         {{ .Params.summary }}
-      {{- else -}}
+      {{- else if .IsPage -}}
         The archive is quiet here.
+      {{- else -}}
+        Select a record. The lake keeps the rest.
       {{- end -}}
     </p>
   </div>

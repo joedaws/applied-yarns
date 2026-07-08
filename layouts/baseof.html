@@ -25,10 +25,7 @@
 
     <main id="main" class="main-col">
       {{ block "main" . }}{{ end }}
-      {{ partial "location-window.html" . }}
     </main>
-
-    {{ partial "status-window.html" . }}
   </div>
 
   {{ with resources.Get "js/menu.js" }}

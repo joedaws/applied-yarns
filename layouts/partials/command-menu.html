@@ -1,30 +1,49 @@
 {{/*
-  Command menu — Vvell (home) link, then the five sections ordered by menu_weight.
-  Tolerant of an empty content tree: site.Sections may be empty before content lands.
+  Command menu — Vvell (home) link, then the five sections ordered by menu_weight,
+  with the archive's status readout (location, word count, survey date) ruled off
+  at the foot of the same sheet. Tolerant of an empty content tree.
 */}}
 {{- $page := . -}}
-<nav class="window command-menu" aria-label="Command menu">
-  <ul class="command-menu__home">
-    <li>
-      <a href="{{ "/" | relLangURL }}"
-         data-help="Return to the main menu. The lake keeps the rest."
-         {{ if $page.IsHome }}aria-current="page"{{ end }}>
-        <span class="menu-label">Vvell</span>
-      </a>
-    </li>
-  </ul>
-  {{- $sections := sort site.Sections "Params.menu_weight" }}
-  {{- if $sections }}
-  <ul class="command-menu__sections">
-    {{- range $sections }}
-    <li>
-      <a href="{{ .RelPermalink }}"
-         data-help="{{ with .Params.summary }}{{ . }}{{ else }}{{ .Title }}{{ end }}"
-         {{ if eq $page.CurrentSection . }}aria-current="page"{{ end }}>
-        <span class="menu-label">{{ .Title }}</span>
-      </a>
-    </li>
+<div class="window command-menu">
+  <nav class="command-menu__nav" aria-label="Command menu">
+    <ul class="command-menu__home">
+      <li>
+        <a href="{{ "/" | relLangURL }}"
+           data-help="Return to the main menu. The lake keeps the rest."
+           {{ if $page.IsHome }}aria-current="page"{{ end }}>
+          <span class="menu-label">Vvell</span>
+        </a>
+      </li>
+    </ul>
+    {{- $sections := sort site.Sections "Params.menu_weight" }}
+    {{- if $sections }}
+    <ul class="command-menu__sections">
+      {{- range $sections }}
+      <li>
+        <a href="{{ .RelPermalink }}"
+           data-help="{{ with .Params.summary }}{{ . }}{{ else }}{{ .Title }}{{ end }}"
+           {{ if eq $page.CurrentSection . }}aria-current="page"{{ end }}>
+          <span class="menu-label">{{ .Title }}</span>
+        </a>
+      </li>
+      {{- end }}
+    </ul>
     {{- end }}
-  </ul>
-  {{- end }}
-</nav>
+  </nav>
+  {{- $total := 0 -}}
+  {{- range site.RegularPages -}}{{- $total = add $total .WordCount -}}{{- end }}
+  <dl class="command-menu__status">
+    <div class="command-menu__status-row">
+      <dt>Location</dt>
+      <dd>Vvell &mdash; the Ring</dd>
+    </div>
+    <div class="command-menu__status-row">
+      <dt>Words</dt>
+      <dd>{{ lang.FormatNumber 0 $total }}</dd>
+    </div>
+    <div class="command-menu__status-row">
+      <dt>Surveyed</dt>
+      <dd>{{ now.Format "1.2.2006" }}</dd>
+    </div>
+  </dl>
+</div>

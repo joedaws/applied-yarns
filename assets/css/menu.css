@@ -192,11 +192,8 @@ button:focus-visible,
 /* Each sheet gets a tiny, distinct rotation so panels read as loose pages. */
 .help-bar        { rotate: -.35deg; }
 .command-menu    { rotate: .55deg; }
-.status-window   { rotate: -.5deg; }
 .roster-window,
 .list-window     { rotate: -.25deg; }
-.header-window   { rotate: .3deg; }
-.location-window { rotate: .8deg; }
 .prose-window    { rotate: -.15deg; }
 .footer-nav      { rotate: -.4deg; }
 
@@ -208,9 +205,8 @@ button:focus-visible,
   grid-template-areas:
     "help help"
     "main nav"
-    "main status"
     "main .";
-  grid-template-rows: auto auto auto 1fr;
+  grid-template-rows: auto auto 1fr;
   align-content: start;
   gap: clamp(.9rem, 2.5vw, 1.5rem);
   max-width: 1180px;
@@ -221,23 +217,6 @@ button:focus-visible,
 .help-bar-wrap  { grid-area: help; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; z-index: 4; }
 .command-menu   { grid-area: nav; align-self: start; z-index: 3; }
 .main-col       { grid-area: main; display: flex; flex-direction: column; gap: clamp(.9rem, 2.5vw, 1.5rem); min-width: 0; z-index: 1; }
-.status-window  { grid-area: status; align-self: start; z-index: 2; }
-
-/* Sheets overlap like loose records on a desk. Grid/flex items accept
-   z-index without position, and the rotations create stacking contexts.
-   The top-of-page pulls are desktop-only; below 880px the single column
-   would make them collide with the pill nav. */
-@media (min-width: 880px) {
-  .help-bar-wrap { margin-bottom: -1.1rem; }
-  .command-menu  { margin-left: -1.6rem; }
-  .status-window { margin-top: -.9rem; }
-}
-
-.location-window {
-  margin-top: -.8rem;
-  align-self: flex-start;
-  z-index: 2;
-}
 
 .footer-nav {
   margin-top: -1rem;
@@ -250,12 +229,10 @@ button:focus-visible,
     grid-template-areas:
       "help"
       "nav"
-      "main"
-      "status";
+      "main";
   }
 
-  .location-window { margin-top: -.5rem; }
-  .footer-nav      { margin-top: -.5rem; }
+  .footer-nav { margin-top: -.5rem; }
 }
 
 /* ---- Help bar & wordmark ----------------------------------------------- */
@@ -338,7 +315,6 @@ button:focus-visible,
 
 .command-menu a:hover::before,
 .command-menu a:focus-visible::before,
-.command-menu a[aria-current="page"]::before,
 .entry-row__link:hover::before,
 .entry-row__link:focus-visible::before,
 .footer-nav a:hover::before,
@@ -355,7 +331,6 @@ button:focus-visible,
 @media (prefers-reduced-motion: reduce) {
   .command-menu a:hover::before,
   .command-menu a:focus-visible::before,
-  .command-menu a[aria-current="page"]::before,
   .entry-row__link:hover::before,
   .entry-row__link:focus-visible::before,
   .footer-nav a:hover::before,
@@ -402,6 +377,12 @@ button:focus-visible,
 
   .command-menu {
     display: flex;
+    flex-direction: column;
+    gap: .75rem;
+  }
+
+  .command-menu__nav {
+    display: flex;
     flex-wrap: wrap;
     gap: .6rem;
   }
@@ -443,43 +424,62 @@ button:focus-visible,
     height: 18px;
     margin-top: -9px;
   }
+
+  .command-menu__status {
+    margin-top: 0;
+    border-top: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem 1.5rem;
+    padding: .6rem 1rem;
+    border: 1px solid var(--edge);
+    border-radius: 3px;
+    background:
+      var(--grain),
+      linear-gradient(168deg, var(--paper-hi), var(--paper-md) 70%);
+    box-shadow:
+      2px 3px 0 -1px var(--paper-shade),
+      2px 3px 0 rgba(62, 48, 26, .4),
+      0 4px 12px rgba(0, 0, 0, .45);
+  }
+
+  .command-menu__status-row { gap: .5rem; }
+  .command-menu__status-row + .command-menu__status-row { margin-top: 0; }
 }
 
-/* ---- Status & location windows ------------------------------------------ */
+/* ---- Status footer (foot of the command sheet) --------------------------- */
 
-.status-window__row,
-.location-window {
+.command-menu__status {
+  margin-top: .55rem;
+  padding: .65rem .75rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.command-menu__status-row {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: .75rem;
 }
 
-.status-window__row + .status-window__row {
-  margin-top: .4rem;
+.command-menu__status-row + .command-menu__status-row {
+  margin-top: .35rem;
 }
 
-.status-window dt,
-.location-window__label {
+.command-menu__status dt {
   color: var(--ink-soft);
   font-size: .85rem;
 }
 
-.status-window dd,
-.location-window__value {
+.command-menu__status dd {
   color: var(--ember);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
-.location-window {
-  align-self: start;
-}
-
 /* ---- Roster / list rows --------------------------------------------------- */
 
-.roster-window__title,
-.list-window .page-title {
+.roster-window__title {
   font-family: var(--font-display);
   color: var(--ember);
   letter-spacing: .08em;
@@ -551,7 +551,7 @@ button:focus-visible,
   padding-left: .5rem;
 }
 
-/* ---- Section header window ------------------------------------------------ */
+/* ---- Section list head ------------------------------------------------ */
 
 .page-title {
   font-family: var(--font-display);
@@ -563,6 +563,12 @@ button:focus-visible,
 
 .section-summary {
   color: var(--ink-soft);
+}
+
+.list-window__head {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: .8rem;
+  margin-bottom: .45rem;
 }
 
 /* ---- Prose (single entry) -------------------------------------------------- */
