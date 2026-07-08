@@ -1,0 +1,18 @@
+{{/*
+  Help bar header — the VVELL wordmark at the left edge, plus the shallow window
+  of muted text (#help-bar) that JS updates on hover/focus of data-help elements.
+*/}}
+<header class="help-bar-wrap">
+  <p class="wordmark"><a href="{{ "/" | relLangURL }}">Vvell</a></p>
+  <div class="window help-bar">
+    <p id="help-bar">
+      {{- if .IsHome -}}
+        Select a record. The lake keeps the rest.
+      {{- else if .Params.summary -}}
+        {{ .Params.summary }}
+      {{- else -}}
+        The archive is quiet here.
+      {{- end -}}
+    </p>
+  </div>
+</header>

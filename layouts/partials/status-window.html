@@ -1,0 +1,17 @@
+{{/* Status window — total site word count (Gil-readout style) and today's survey date. */}}
+{{- $total := 0 -}}
+{{- range site.RegularPages -}}
+  {{- $total = add $total .WordCount -}}
+{{- end -}}
+<div class="window status-window">
+  <dl class="status-window__list">
+    <div class="status-window__row">
+      <dt>Words</dt>
+      <dd>{{ lang.FormatNumber 0 $total }}</dd>
+    </div>
+    <div class="status-window__row">
+      <dt>Surveyed</dt>
+      <dd>{{ now.Format "1.2.2006" }}</dd>
+    </div>
+  </dl>
+</div>

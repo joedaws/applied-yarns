@@ -1,0 +1,20 @@
+{{ define "main" }}
+<div class="window header-window">
+  <h1 class="page-title">{{ .Title }}</h1>
+  {{ with .Params.summary }}<p class="section-summary">{{ . }}</p>{{ end }}
+</div>
+
+<div class="window list-window">
+  <ul class="list-window__list">
+    {{- range .Pages.ByDate.Reverse }}
+      {{ partial "entry-row.html" (dict
+          "page" .
+          "meta" (printf "%s · %s" (.Date.Format "Jan 2, 2006") .Params.summary)
+          "value" (printf "%s wd" (lang.FormatNumber 0 .WordCount))
+      ) }}
+    {{- else }}
+      <li class="entry-row entry-row--empty">No records survive from this section yet.</li>
+    {{- end }}
+  </ul>
+</div>
+{{ end }}

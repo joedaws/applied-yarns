@@ -1,0 +1,19 @@
+{{ define "main" }}
+<h1 class="visually-hidden">Vvell &mdash; a fiction archive of the lake</h1>
+
+<div class="window roster-window">
+  <h2 class="roster-window__title">New to the record</h2>
+  <ul class="roster-window__list">
+    {{- $entries := first 6 site.RegularPages.ByDate.Reverse }}
+    {{- range $entries }}
+      {{ partial "entry-row.html" (dict
+          "page" .
+          "meta" (printf "%s · %s" .CurrentSection.Title .Params.summary)
+          "value" (printf "%s wd" (lang.FormatNumber 0 .WordCount))
+      ) }}
+    {{- else }}
+      <li class="entry-row entry-row--empty">The archivist has not shelved anything yet.</li>
+    {{- end }}
+  </ul>
+</div>
+{{ end }}

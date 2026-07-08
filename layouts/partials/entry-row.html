@@ -1,0 +1,22 @@
+{{/*
+  Entry row — shared anatomy for roster (home) rows and section-list rows.
+  Params:
+    page  - the page to link to (required)
+    meta  - a string shown under the title, small and muted (required)
+    value - a string shown right-aligned, amber, like an HP/Gil readout (optional)
+*/}}
+{{- $p := .page -}}
+<li class="entry-row">
+  <a class="entry-row__link"
+     href="{{ $p.RelPermalink }}"
+     data-help="{{ with $p.Params.summary }}{{ . }}{{ else }}{{ $p.Title }}{{ end }}">
+    <span class="entry-row__emblem">{{ partial "emblem.html" $p.Section }}</span>
+    <span class="entry-row__body">
+      <span class="entry-row__title">{{ $p.Title }}</span>
+      <span class="entry-row__meta">{{ .meta }}</span>
+    </span>
+    {{- with .value }}
+    <span class="entry-row__value">{{ . }}</span>
+    {{- end }}
+  </a>
+</li>
