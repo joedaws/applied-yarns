@@ -84,7 +84,13 @@ approval checkpoint between them.
    - **Planned entries** — for each: target section, title, one-line pitch, and which
      freewrite(s) it draws from. One freewrite may yield multiple entries; multiple
      freewrites may feed one entry.
-4. Wait for author approval/adjustment. Do not write anything before this.
+4. Write the proposal to `freewrites/inbox/PROPOSAL.md` as well as presenting it, so
+   the checkpoint can span sessions.
+5. Wait for author approval/adjustment. Do not write anything else before this.
+
+**Resume:** if the skill is invoked and `freewrites/inbox/PROPOSAL.md` already
+exists, present it and ask whether to proceed with it (Phase 2), revise it, or
+discard and re-analyze. The proposal file is deleted at the end of Phase 2.
 
 **Phase 2 — Write (after approval):**
 
