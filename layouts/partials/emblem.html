@@ -1,11 +1,11 @@
 {{/*
   Emblem partial — inline SVG mark for a section.
-  Call with the section key (e.g. "tales", "bestiary", "peoples", "politics", "lake")
+  Call with the section key (e.g. "dispatches", "bestiary", "peoples", "politics", "lake")
   as the partial context: {{ partial "emblem.html" .Section }}
 */}}
 {{- $section := . -}}
 <span class="emblem emblem--{{ $section }}" aria-hidden="true">
-{{- if eq $section "tales" -}}
+{{- if eq $section "dispatches" -}}
   {{/* Quill: a slim pointed feather with a nib and two barb strokes. */}}
   <svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
     <g fill="#efe6d0" stroke="#07080f" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">

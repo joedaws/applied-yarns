@@ -11,7 +11,7 @@ Most of the finished text you will read here, however, was **written by a large
 language model** (Claude). The model's work is editorial: it reads each new
 freewriting session against the archive's canon record, logs new facts and flags
 contradictions, and then drafts, polishes, or synthesizes the entries you find
-in the Tales, Bestiary, Peoples, Politics, and Lake sections. The author reviews
+in the Dispatches, Bestiary, Peoples, Politics, and Lake sections. The author reviews
 and approves what it proposes before anything is shelved.
 
 Nothing is hidden about this arrangement. Every raw session is published,

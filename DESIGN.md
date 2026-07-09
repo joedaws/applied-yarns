@@ -13,7 +13,7 @@ and `assets/` are Hugo-specific.
 
 - **The Vvell**: an immense, perfectly circular lake with no measured bottom. It dominates
   the known world. Everything orbits it. (All further canon lives in `WORLD.md`.)
-- Site sections: **Tales** (short fiction), **Bestiary** (creatures), **Peoples** (cultures),
+- Site sections: **Dispatches** (Bit Neil's stories from the field — the primary story mechanism), **Bestiary** (creatures), **Peoples** (cultures),
   **Politics** (factions, treaties), **The Lake** (mysteries, apocrypha, depth-lore).
 
 ## Design tokens
@@ -158,7 +158,7 @@ water at a slow, steady interval. Disabled (`animation: none; opacity: 0`) under
 The archivist's quill rests beside the row under the pointer, as an inline SVG data-URI
 (`--quill`) on `::before` of menu rows on `:hover` and `:focus-visible` only. Cream
 `#efe6d0` feather with a dark `#07080f` ink outline, plume upper-left, nib pointing
-down-right at the row's label (mirrored from the Tales emblem so it aims at the text),
+down-right at the row's label (mirrored from the Dispatches emblem so it aims at the text),
 ~22px, slight drop shadow. Same gentle 0.6s alternate `translateX(0→3px)` bob animation
 (`quill-bob`), disabled under `prefers-reduced-motion`. It replaced the FF9 pointing glove
 when the panels became paper — a quill beside a ledger row reads truer than a glove on
@@ -180,7 +180,7 @@ Menu rows reserve left padding (~34px) so the quill has a home and rows don't sh
   single entry's own `summary` on entry pages, so the line never just repeats a summary
   already shown in the list head above. Hover/focus of a `data-help` element swaps it.
 - Right column (desktop ≥ 880px): a single **command menu** `.window` — vertical list:
-  Tales / Bestiary / Peoples / Politics / The Lake / Freewrites (site sections sorted by
+  Dispatches / Bestiary / Peoples / Politics / The Lake / Freewrites (site sections sorted by
   `menu_weight`), plus a small separated "Vvell" (home) entry at top and a second, matching
   "About" entry at the bottom (both `<ul class="command-menu__home">`, ruled off with
   `border-bottom`/`--rule`) — `aria-current="page"` on the active section or page — with the
@@ -196,9 +196,9 @@ Menu rows reserve left padding (~34px) so the quill has a home and rows don't sh
 | help bar: "Select a record. The lake keeps the rest."         |
 +-----------------------------------------+--------------------+
 | ROSTER window (featured entries,        |  COMMAND window    |
-| like party-member rows):                |   > Tales          |
+| like party-member rows):                |   > Dispatches          |
 |  [emblem] Title                         |     Bestiary       |
-|           Tales · summary line          |     Peoples        |
+|           Dispatches · summary line          |     Peoples        |
 |  [emblem] Title                         |     Politics       |
 |           Bestiary · summary line       |     The Lake       |
 |  ... (5-6 newest entries)               |  ----------------  |
@@ -208,7 +208,7 @@ Menu rows reserve left padding (~34px) so the quill has a home and rows don't sh
 ```
 
 Roster rows: left square **emblem tile** (36px, inline SVG per section: wave for Lake,
-claw for Bestiary, banner for Politics, quill for Tales, ring for Peoples — simple 2-color
+claw for Bestiary, banner for Politics, quill for Dispatches, ring for Peoples — simple 2-color
 marks, cream on panel-dark; this tile alone keeps the old dark bevel, like an inked stamp
 block on the page), title inherits the sheet's ink, section + one-line summary beneath in
 small `--ink-soft`. No per-entry word count in list rows. Whole row is the
@@ -218,7 +218,7 @@ wordmark sits above the roster window or in the help bar's left edge.
 The roster pool (`layouts/home.html`) is `site.RegularPages` filtered to `Section != ""`
 (drops root-level pages like About, which have no section) and then to `Params.raw != true`
 (drops Freewrites entries) — so raw freewriting sessions and the About page never surface
-as "new to the record"; only the polished Tales/Bestiary/Peoples/Politics/Lake entries do.
+as "new to the record"; only the polished Dispatches/Bestiary/Peoples/Politics/Lake entries do.
 
 ### Section list (`layouts/_default/list.html`)
 
@@ -233,7 +233,7 @@ from word count, never the raw count), then body set in Alegreya,
 `max-width: 68ch`, ~1.05rem/1.7. When the entry's frontmatter sets `raw: true`, the meta
 line appends ` · raw freewrite, unedited` after the reading time (this is how Freewrites
 entries are marked in place, since the section as a whole isn't visually distinct from
-Tales/Bestiary/etc). Below: a footer menu row — `◀ previous`, `Back to
+Dispatches/Bestiary/etc). Below: a footer menu row — `◀ previous`, `Back to
 <section>`, `next ▶` — styled as quill-cursor menu items.
 
 **Sources window** (conditional, between the prose article and the footer nav). When an
@@ -308,12 +308,12 @@ sources: ["ninth-crossing-freewrite"]  # optional; slugs of freewrites under con
   Sources window (see Single entry, above). Unset or empty on entries that don't cite a
   freewrite — the Sources window only renders `{{ with .Params.sources }}`.
 
-Sections under `content/`: `tales/`, `bestiary/`, `peoples/`, `politics/`, `lake/`,
+Sections under `content/`: `dispatches/`, `bestiary/`, `peoples/`, `politics/`, `lake/`,
 `freewrites/`. Each has an `_index.md` with `title`, `summary` (used as the section's
 list-page intro, and as the help bar's text when its command-menu link is hovered/focused),
-and `menu_weight` for command-menu order (Tales 1 … The Lake 5, Freewrites 6). Freewrites is
+and `menu_weight` for command-menu order (Dispatches 1 … The Lake 5, Freewrites 6). Freewrites is
 a section like any other — its `_index.md` and entries render through the same
-`layouts/section.html` list-window / `layouts/page.html` prose-window as Tales et al. — its
+`layouts/section.html` list-window / `layouts/page.html` prose-window as Dispatches et al. — its
 entries are simply all `raw: true`, which is what excludes them from the home roster and
 labels them in place. `content/about.md` is the one page that sits outside this list
 entirely (root-level, no section — see About, above).
@@ -324,7 +324,7 @@ entirely (root-level, no section — see About, above).
   kinds not needed; `[markup.goldmark.renderer] unsafe = false`.
 - CSS via `resources.Get "css/menu.css" | minify | fingerprint`; same for JS.
 - No word counts shown anywhere; single entries show `.ReadingTime` instead.
-- Command menu built from `site.Sections` (all six: Tales, Bestiary, Peoples, Politics,
+- Command menu built from `site.Sections` (all six: Dispatches, Bestiary, Peoples, Politics,
   The Lake, Freewrites) ordered by `menu_weight`, plus the two hardcoded `command-menu__home`
   entries (Vvell/home at top, About at bottom) that aren't sections at all.
 

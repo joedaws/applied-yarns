@@ -71,4 +71,10 @@ The author maintains this section by hand. Treat every note here as a standing
 instruction during both phases; where a note conflicts with the defaults above,
 the note wins.
 
-- (none yet)
+- **Dispatches are the primary story mechanism.** Narrative from freewrites lands in
+  `content/dispatches/` (formerly `tales/`). For now every dispatch is written in
+  third person, close on Bit Neil — never another POV character without asking.
+- **Short character names.** The author prefers short names (Bit, not Norbit; Jo,
+  not Joan). Flag any long name in a freewrite as a candidate to shorten in the
+  proposal; renames apply to WORLD.md and polished entries only, with a
+  parenthetical in WORLD.md noting the raw session's original name.
