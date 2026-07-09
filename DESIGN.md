@@ -11,9 +11,8 @@ and `assets/` are Hugo-specific.
 
 ## The world (canon anchors)
 
-- **The Vvell**: an immense, perfectly circular lake, ~200 miles across, unnervingly still,
-  with no measured bottom. It dominates the known world. Everything orbits it.
-- The inhabited shore-lands are called **the Ring**.
+- **The Vvell**: an immense, perfectly circular lake with no measured bottom. It dominates
+  the known world. Everything orbits it. (All further canon lives in `WORLD.md`.)
 - Site sections: **Tales** (short fiction), **Bestiary** (creatures), **Peoples** (cultures),
   **Politics** (factions, treaties), **The Lake** (mysteries, apocrypha, depth-lore).
 
@@ -186,7 +185,7 @@ Menu rows reserve left padding (~34px) so the quill has a home and rows don't sh
   "About" entry at the bottom (both `<ul class="command-menu__home">`, ruled off with
   `border-bottom`/`--rule`) — `aria-current="page"` on the active section or page — with the
   archive's **status readout** ruled off at the foot of the same sheet: `Location`
-  (`Vvell — the Ring`), `Words` (a Gil-readout-style total, `48,210`), and `Surveyed`
+  (`Vvell — the shore`), `Words` (a Gil-readout-style total, `48,210`), and `Surveyed`
   (today's build date).
 - Skip link, visible `:focus-visible`, semantic landmarks (`nav`, `main`).
 
@@ -291,8 +290,8 @@ No frameworks. Site must be fully functional with JS disabled.
 
 ```yaml
 ---
-title: "The Ferryman's Ninth Crossing"
-summary: "A Kethrin ferryman counts his crossings, and the lake counts with him."  # ≤120 chars, feeds the help bar
+title: "The Ninth Crossing"
+summary: "A ferryman counts his crossings, and the lake counts with him."  # ≤120 chars, feeds the help bar
 date: 2026-03-14
 raw: true                        # optional; marks a page as an unedited freewriting session
 sources: ["ninth-crossing-freewrite"]  # optional; slugs of freewrites under content/freewrites/
@@ -332,5 +331,5 @@ entirely (root-level, no section — see About, above).
 ## Copy voice
 
 Grounded literary fantasy. Interface copy is quiet and diegetic — the site is an archive
-kept by someone on the Ring ("Select a record. The lake keeps the rest."). Never
+kept by someone on the Vvell's shore ("Select a record. The lake keeps the rest."). Never
 marketing-speak. Errors/empty states give direction in the archivist's voice.

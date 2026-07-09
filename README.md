@@ -25,7 +25,7 @@ To add a piece, create `content/<section>/my-title.md`:
 
 ```yaml
 ---
-title: "The Ferryman's Ninth Crossing"
+title: "The Ninth Crossing"
 summary: "One evocative line, ≤120 chars — it becomes the on-screen help-bar text."
 date: 2026-07-07
 ---
