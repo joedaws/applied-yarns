@@ -7,11 +7,33 @@
     {{- end -}}
     {{- if .Date }} &middot; {{ .Date.Format "Jan 2, 2006" }}{{ end }}
     &middot; a {{ .ReadingTime }} minute read
+    {{- if .Params.raw }} &middot; raw freewrite, unedited{{ end }}
   </p>
   <div class="prose-body">
     {{ .Content }}
   </div>
 </article>
+
+{{ with .Params.sources }}
+<aside class="window sources-window" aria-label="Sources">
+  <h2 class="sources-window__title">Sources</h2>
+  <p class="sources-window__note">Worked up from the raw freewriting sessions:</p>
+  <ul class="sources-window__list">
+    {{- range . }}
+      {{- with site.GetPage (printf "/freewrites/%s" .) }}
+      <li>
+        <a href="{{ .RelPermalink }}"
+           data-help="{{ with .Params.summary }}{{ . }}{{ else }}{{ .Title }}{{ end }}">
+          <span class="menu-label">{{ .Title }}</span>
+        </a>
+      </li>
+      {{- else }}
+        {{- warnf "sources: no freewrite found for slug %q" . }}
+      {{- end }}
+    {{- end }}
+  </ul>
+</aside>
+{{ end }}
 
 <nav class="window footer-nav" aria-label="Entry navigation">
   <ul>
