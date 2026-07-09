@@ -74,7 +74,7 @@ itself keeps layout, padding and text color only — never filtered, so text is 
 distorted. Each sheet also carries a sub-degree `rotate` (via the standalone `rotate`
 property, not `transform`) so the panels read as loose, individually-placed records rather
 than a rigid grid — up to `.55deg` on the command menu; e.g. the list sheets lean
-`-.25deg`, the footer nav `-.4deg`.
+`-.25deg`, the footer nav `-.4deg`, the sources window `.3deg`.
 
 ```css
 .window {
@@ -109,8 +109,9 @@ shading go wavy with the deckle — intentional. The cast shadow is a `drop-shad
 placed *after* the displacement in the `filter` list, so it follows the rough silhouette
 instead of betraying a straight rect underneath (a plain `box-shadow` on `.window` would do
 exactly that, so it's gone entirely). `--rough` is assigned per window kind alongside the
-rotation rules: help-bar and footer-nav get `#rough-b`, the command menu gets `#rough-c`,
-and the main reading sheets (roster/list/prose) keep the default `#rough-a`.
+rotation rules: help-bar and footer-nav get `#rough-b`, the command menu and the sources
+window get `#rough-c`, and the main reading sheets (roster/list/prose) keep the default
+`#rough-a`.
 
 **Overlap.** The top-of-page sheets sit clear of one another now — only the **footer nav**
 still rides up over the main sheet's lower edge, via a negative margin (`-1rem`, softened to
@@ -180,10 +181,13 @@ Menu rows reserve left padding (~34px) so the quill has a home and rows don't sh
   single entry's own `summary` on entry pages, so the line never just repeats a summary
   already shown in the list head above. Hover/focus of a `data-help` element swaps it.
 - Right column (desktop ≥ 880px): a single **command menu** `.window` — vertical list:
-  Tales / Bestiary / Peoples / Politics / The Lake, plus a small separated "Vvell" (home)
-  entry at top, `aria-current="page"` on the active section — with the archive's **status
-  readout** ruled off at the foot of the same sheet: `Location` (`Vvell — the Ring`),
-  `Words` (a Gil-readout-style total, `48,210`), and `Surveyed` (today's build date).
+  Tales / Bestiary / Peoples / Politics / The Lake / Freewrites (site sections sorted by
+  `menu_weight`), plus a small separated "Vvell" (home) entry at top and a second, matching
+  "About" entry at the bottom (both `<ul class="command-menu__home">`, ruled off with
+  `border-bottom`/`--rule`) — `aria-current="page"` on the active section or page — with the
+  archive's **status readout** ruled off at the foot of the same sheet: `Location`
+  (`Vvell — the Ring`), `Words` (a Gil-readout-style total, `48,210`), and `Surveyed`
+  (today's build date).
 - Skip link, visible `:focus-visible`, semantic landmarks (`nav`, `main`).
 
 ### Home (`layouts/home.html`) — the FF9 main menu
@@ -212,6 +216,11 @@ small `--ink-soft`. No per-entry word count in list rows. Whole row is the
 link; quill cursor + amber ink-wash highlight on hover/focus. A small "VVELL" Cinzel
 wordmark sits above the roster window or in the help bar's left edge.
 
+The roster pool (`layouts/home.html`) is `site.RegularPages` filtered to `Section != ""`
+(drops root-level pages like About, which have no section) and then to `Params.raw != true`
+(drops Freewrites entries) — so raw freewriting sessions and the About page never surface
+as "new to the record"; only the polished Tales/Bestiary/Peoples/Politics/Lake entries do.
+
 ### Section list (`layouts/_default/list.html`)
 
 One `.window`: title (Cinzel, amber) and summary in a ruled-off head, then the entry rows
@@ -222,8 +231,49 @@ One `.window`: title (Cinzel, amber) and summary in a ruled-off head, then the e
 Help bar shows the entry's `summary`. Prose in `.window--deep`: title (Cinzel amber),
 section + date + estimated reading time metadata line (`--ink-soft`; reading time derived
 from word count, never the raw count), then body set in Alegreya,
-`max-width: 68ch`, ~1.05rem/1.7. Below: a footer menu row — `◀ previous`, `Back to
+`max-width: 68ch`, ~1.05rem/1.7. When the entry's frontmatter sets `raw: true`, the meta
+line appends ` · raw freewrite, unedited` after the reading time (this is how Freewrites
+entries are marked in place, since the section as a whole isn't visually distinct from
+Tales/Bestiary/etc). Below: a footer menu row — `◀ previous`, `Back to
 <section>`, `next ▶` — styled as quill-cursor menu items.
+
+**Sources window** (conditional, between the prose article and the footer nav). When an
+entry's frontmatter carries a `sources` list, an `<aside class="window sources-window">`
+renders after `.prose-window` and before `.footer-nav`, listing the freewriting sessions
+the entry was worked up from:
+
+```
++-----------------------------------------------+
+| Sources                                        |
+| Worked up from the raw freewriting sessions:   |
+|  The First Freewrite Title (underlined link)   |
+|  Another Session Title (underlined link)       |
++-----------------------------------------------+
+```
+
+- `.sources-window__title` — "Sources", `h2`, `1rem`.
+- `.sources-window__note` — one line, `--ink-soft`, `.9rem`: "Worked up from the raw
+  freewriting sessions:".
+- `.sources-window__list` — unstyled `<ul>`; each `<li>` links to `/freewrites/<slug>/`
+  (resolved via `site.GetPage (printf "/freewrites/%s" .)` for each entry in `sources`,
+  with a build-time `warnf` if a slug doesn't resolve). Link text is the freewrite's own
+  title (`.menu-label` span); `data-help` is set to the freewrite's `summary`, falling back
+  to its title. Links are plain underlined `--ink-strong`, turning `--ember-hot` on
+  hover/focus (no quill cursor here — this is a citation list, not a menu). Uses `#rough-c`
+  and `rotate: .3deg` (see the window component section above), `margin-top: 1.1rem` to
+  clear the prose sheet above it.
+
+### About (`content/about.md`)
+
+A root-level page (no section — lives directly under `content/`, not in one of the six
+`content/<section>/` folders), rendered through the same `layouts/page.html` as any other
+entry: title, prose in `.window--deep`, footer nav. It has no `.CurrentSection`, so the
+meta line's section link is simply omitted, and — being root-level — it's excluded from
+the home roster (see below). Reached via the second `command-menu__home`-style entry at
+the foot of the command menu, not via the section list. Its `summary` frontmatter doubles
+as the About link's `data-help` fallback text and as ad hoc copy explaining the archive's
+editorial process (freewrites → LLM drafting/synthesis against canon → author review) and
+pointing to Freewrites and to entries' Sources notes.
 
 ### Responsive
 
@@ -244,13 +294,30 @@ No frameworks. Site must be fully functional with JS disabled.
 title: "The Ferryman's Ninth Crossing"
 summary: "A Kethrin ferryman counts his crossings, and the lake counts with him."  # ≤120 chars, feeds the help bar
 date: 2026-03-14
+raw: true                        # optional; marks a page as an unedited freewriting session
+sources: ["ninth-crossing-freewrite"]  # optional; slugs of freewrites under content/freewrites/
 ---
 ```
 
-Sections under `content/`: `tales/`, `bestiary/`, `peoples/`, `politics/`, `lake/`.
-Each has an `_index.md` with `title`, `summary` (used as the section's list-page intro,
-and as the help bar's text when its command-menu link is hovered/focused), and
-`menu_weight` for command-menu order (Tales 1 … The Lake 5).
+- `raw: true` marks a page as an unedited freewriting session: the single-page meta line
+  appends " · raw freewrite, unedited", and the page is excluded from the home roster. It's
+  set on every entry under `content/freewrites/`, but the field itself isn't
+  section-specific — it's what the templates actually check.
+- `sources` is a list of freewrite slugs (the `content/freewrites/<slug>.md` filename, no
+  extension), set on a polished entry to cite the raw session(s) it was worked up from. Each
+  slug is resolved against `content/freewrites/` and rendered as a link in that entry's
+  Sources window (see Single entry, above). Unset or empty on entries that don't cite a
+  freewrite — the Sources window only renders `{{ with .Params.sources }}`.
+
+Sections under `content/`: `tales/`, `bestiary/`, `peoples/`, `politics/`, `lake/`,
+`freewrites/`. Each has an `_index.md` with `title`, `summary` (used as the section's
+list-page intro, and as the help bar's text when its command-menu link is hovered/focused),
+and `menu_weight` for command-menu order (Tales 1 … The Lake 5, Freewrites 6). Freewrites is
+a section like any other — its `_index.md` and entries render through the same
+`layouts/section.html` list-window / `layouts/page.html` prose-window as Tales et al. — its
+entries are simply all `raw: true`, which is what excludes them from the home roster and
+labels them in place. `content/about.md` is the one page that sits outside this list
+entirely (root-level, no section — see About, above).
 
 ## Hugo specifics
 
@@ -258,7 +325,9 @@ and as the help bar's text when its command-menu link is hovered/focused), and
   kinds not needed; `[markup.goldmark.renderer] unsafe = false`.
 - CSS via `resources.Get "css/menu.css" | minify | fingerprint`; same for JS.
 - No word counts shown anywhere; single entries show `.ReadingTime` instead.
-- Command menu built from the five sections' `_index` pages ordered by `menu_weight`.
+- Command menu built from `site.Sections` (all six: Tales, Bestiary, Peoples, Politics,
+  The Lake, Freewrites) ordered by `menu_weight`, plus the two hardcoded `command-menu__home`
+  entries (Vvell/home at top, About at bottom) that aren't sections at all.
 
 ## Copy voice
 
