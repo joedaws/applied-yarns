@@ -39,6 +39,15 @@ roster if it's recent, and in the site word-count tally automatically.
 **Canon**: `WORLD.md` is the world bible. When you invent a proper noun, place, faction,
 or fact, log it there and keep spellings consistent with what's already recorded.
 
+**Freewrite workflow**: raw freewriting sessions go in `freewrites/inbox/` (any
+filename, no frontmatter). Running `/process-freewrites` in Claude Code analyzes
+them against `WORLD.md`, proposes canon updates and new entries, and — once
+approved — writes the entries, archives each session verbatim under
+`content/freewrites/`, and links provenance via `sources` frontmatter. The
+About page (`content/about.md`) discloses this process to readers. Standing
+editorial guidance lives in the "Editorial notes" section of
+`.claude/skills/process-freewrites/SKILL.md`.
+
 ## Architecture & portability
 
 The generator is deliberately swappable:
