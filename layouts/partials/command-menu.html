@@ -29,6 +29,15 @@
       {{- end }}
     </ul>
     {{- end }}
+    <ul class="command-menu__home">
+      <li>
+        <a href="{{ "/about/" | relLangURL }}"
+           data-help="How this archive is made, and where the raw freewrites live."
+           {{ if eq $page.RelPermalink ("/about/" | relLangURL) }}aria-current="page"{{ end }}>
+          <span class="menu-label">About</span>
+        </a>
+      </li>
+    </ul>
   </nav>
   <dl class="command-menu__status">
     <div class="command-menu__status-row">
