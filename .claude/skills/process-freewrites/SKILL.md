@@ -27,7 +27,12 @@ and re-analyze. Do not re-analyze from scratch while it exists unless told to.
 2. Read, in full: every inbox file, `WORLD.md`, and the `_index.md` plus two or
    three recent entries of each section a planned entry would land in (for voice
    and overlap).
-3. Build a proposal with, per freewrite:
+3. **B-side material is off the record.** Within a freewrite, everything from an
+   H2 heading titled "B side" or "Side B" (any casing) to the next H2 heading or
+   end of file is excluded from processing: propose no canon additions, canon
+   conflicts, or entries from it, in this phase or any later one. It is still
+   archived byte-for-byte with the rest of the freewrite in Phase 2 step 3.
+4. Build a proposal with, per freewrite:
    - **Canon additions** — each new proper noun, fact, custom, or place, with the
      `WORLD.md` category it lands under and the sentence you'd log.
    - **Canon conflicts** — anything contradicting `WORLD.md`. Quote both the
@@ -37,9 +42,9 @@ and re-analyze. Do not re-analyze from scratch while it exists unless told to.
      pitch, and which freewrite(s) it draws from. One freewrite may yield several
      entries; several freewrites may feed one entry. It is fine to propose that
      part of a freewrite yields nothing yet.
-4. Write the proposal to `freewrites/inbox/PROPOSAL.md` and present it in the
+5. Write the proposal to `freewrites/inbox/PROPOSAL.md` and present it in the
    conversation.
-5. **Stop and wait for the author's approval or adjustments.**
+6. **Stop and wait for the author's approval or adjustments.**
 
 ## Phase 2 — Write (only after approval)
 
