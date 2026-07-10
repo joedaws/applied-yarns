@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-label="🜄🜂">
+  <!--
+    Water (U+1F704, point-down triangle) beside Fire (U+1F702, point-up triangle),
+    the pair held under a single bar — the two contrary elements side by side
+    beneath one fixed line.
+  -->
+  <style>
+    .elements { stroke: #2e2517; }
+    .bar { stroke: #9c5407; }
+    @media (prefers-color-scheme: dark) {
+      .elements { stroke: #f1e9d6; }
+      .bar { stroke: #f5a833; }
+    }
+  </style>
+  <g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <g class="elements">
+      <path d="M 2.75 10.5 h 8.5 l -4.25 8 z"/>
+      <path d="M 12.75 18.5 h 8.5 l -4.25 -8 z"/>
+    </g>
+    <path class="bar" d="M 2.75 6.5 h 18.5"/>
+  </g>
+</svg>
