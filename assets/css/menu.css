@@ -323,7 +323,7 @@ button:focus-visible,
 
 .command-menu a:hover,
 .command-menu a:focus-visible,
-.command-menu a[aria-current="page"],
+.command-menu a[aria-current],
 .entry-row__link:hover,
 .entry-row__link:focus-visible,
 .footer-nav a:hover,
@@ -361,7 +361,7 @@ button:focus-visible,
 
 .command-menu a:hover .menu-label,
 .command-menu a:focus-visible .menu-label,
-.command-menu a[aria-current="page"] .menu-label,
+.command-menu a[aria-current] .menu-label,
 .footer-nav a:hover .menu-label,
 .footer-nav a:focus-visible .menu-label {
   color: var(--ember-hot);
@@ -380,7 +380,7 @@ button:focus-visible,
   padding-bottom: .35rem;
 }
 
-.command-menu a[aria-current="page"] {
+.command-menu a[aria-current] {
   font-weight: 700;
 }
 
@@ -447,7 +447,7 @@ button:focus-visible,
      no need to re-declare the grain+gradient stack under it. */
   .command-menu a:hover,
   .command-menu a:focus-visible,
-  .command-menu a[aria-current="page"] {
+  .command-menu a[aria-current] {
     background: linear-gradient(90deg, rgba(156, 84, 7, .18), rgba(156, 84, 7, .05));
   }
 
@@ -486,6 +486,48 @@ button:focus-visible,
 
   .command-menu__status-row { gap: .5rem; }
   .command-menu__status-row + .command-menu__status-row { margin-top: 0; }
+}
+
+/* ---- Story group (Dispatches window) ------------------------------------
+   The nav lists every dispatch; rows outside the reader's window carry
+   --beyond (server-set for index >= 10, retargeted by menu.js from the
+   vvell:bookmark). The Begin/Resume row is a mobile pill only. */
+
+.command-menu__story {
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: .35rem;
+  padding-bottom: .35rem;
+}
+
+.command-menu__story-item--beyond { display: none; }
+
+/* The mobile pill layout sets `display: contents` on menu <li>s, which
+   defeats the [hidden] attribute's UA default — guard it explicitly. */
+.command-menu li[hidden] { display: none; }
+
+.command-menu__story-item a {
+  font-size: .92rem;
+  padding-top: .4rem;
+  padding-bottom: .4rem;
+}
+
+.command-menu__story-earlier a .menu-label {
+  font-size: .85rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.command-menu__story-resume { display: none; }
+
+@media (max-width: 879px) {
+  /* Pills: the group dissolves like the other menu <ul>s; the enumerated
+     list and the earlier-link hide, leaving the Dispatches head pill and
+     the Begin/Resume pill. Extra .command-menu qualifier outranks the
+     `.command-menu li { display: contents }` pill rule. */
+  .command-menu__story { display: contents; }
+  .command-menu .command-menu__story-item,
+  .command-menu .command-menu__story-earlier { display: none; }
+  .command-menu .command-menu__story-resume { display: contents; }
 }
 
 /* ---- Status footer (foot of the command sheet) --------------------------- */
