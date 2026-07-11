@@ -2,6 +2,7 @@
 title: "Dispatches"
 summary: "Bit Neil's stories from the field — where the archive's record is actually made."
 menu_weight: 1
+layout: story-landing
 cascade:
   - layout: dispatch
     target:

@@ -1,0 +1,52 @@
+{{ define "main" }}
+{{- $ordered := partialCached "vvell/story-order.html" . .RelPermalink -}}
+<div class="window list-window">
+  <header class="list-window__head">
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{ with .Params.summary }}<p class="section-summary">{{ . }}</p>{{ end }}
+  </header>
+
+  {{ if $ordered }}
+  <p class="story-start">
+    <a href="{{ (index $ordered 0).RelPermalink }}" data-help="Start the story from the first dispatch.">
+      Begin at the beginning
+    </a>
+    <a id="story-resume" href="#" hidden data-help="Pick up where you left off.">
+      Resume &mdash; <span id="story-resume-label"></span>
+    </a>
+  </p>
+  {{ end }}
+
+  <ul class="list-window__list">
+    {{- $cal := hugo.Data.vvell.calendar -}}
+    {{- $lastCycle := 0 -}}
+    {{- $lastWeek := 0 -}}
+    {{- range $ordered }}
+      {{- $d := .Params.vvell -}}
+      {{- if or (ne (int $d.cycle) $lastCycle) (ne (int $d.week) $lastWeek) -}}
+        {{- $lastCycle = int $d.cycle -}}
+        {{- $lastWeek = int $d.week -}}
+        <li class="story-toc__head">The {{ index $cal.weeks (sub $lastWeek 1) }} week of {{ index $cal.cycles (sub $lastCycle 1) }}</li>
+      {{- end }}
+      {{ partial "entry-row.html" (dict
+          "page" .
+          "meta" (partial "vvell/dateline.html" .)
+      ) }}
+    {{- else }}
+      <li class="entry-row entry-row--empty">No dispatches survive yet.</li>
+    {{- end }}
+  </ul>
+</div>
+
+<script>
+  try {
+    var b = JSON.parse(localStorage.getItem('vvell:bookmark') || 'null');
+    if (b && b.url && b.title) {
+      var a = document.getElementById('story-resume');
+      a.href = b.url;
+      document.getElementById('story-resume-label').textContent = b.title;
+      a.hidden = false;
+    }
+  } catch (e) { /* no bookmark, no Resume row */ }
+</script>
+{{ end }}

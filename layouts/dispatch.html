@@ -82,4 +82,9 @@
     </li>
   </ul>
 </nav>
+
+{{- $bm := dict "url" .RelPermalink "title" .Title "dateline" (partial "vvell/dateline.html" .) -}}
+<script>
+  try { localStorage.setItem('vvell:bookmark', {{ $bm | jsonify }}); } catch (e) {}
+</script>
 {{ end }}
