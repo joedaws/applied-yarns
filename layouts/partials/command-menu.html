@@ -45,6 +45,7 @@
         </a>
       </li>
       {{- end }}
+      {{- if $ordered }}
       {{- with index $ordered 0 }}
       <li class="command-menu__story-resume" data-story-resume>
         <a href="{{ .RelPermalink }}"
@@ -52,6 +53,7 @@
           <span class="menu-label">Begin</span>
         </a>
       </li>
+      {{- end }}
       {{- end }}
     </ul>
     {{- end }}
