@@ -16,8 +16,9 @@ projects can live alongside Vvell.
 
 A lunar year of **16 cycles** (months). Each cycle is one full lunation of
 **8 weeks** (the eight phases of the moon), each week **4 days**, each day
-**4 watches** — a 32-day cycle, a 512-day year. All names derive from Welsh;
-they are anglicized respellings (convention: *dd* → *th*, diacritics dropped).
+**4 watches** — a 32-day cycle, a 512-day year. Cycle names are Welsh numerals
+used as proper names; week and day names are loose anglicizations of Welsh
+roots; watch names are plain English (Welsh roots noted for heritage).
 
 **Cycles** (Welsh numerals one–sixteen, used as proper names):
 Un, Dau, Tri, Pedwar, Pump, Chwech, Saith, Wyth, Naw, Deg, Unarddeg, Deuddeg,
@@ -26,35 +27,35 @@ Triarddeg, Pedwarddeg, Pymtheg, Unarbymtheg.
 **Weeks** (the eight moon phases, in order through the lunation):
 
 | # | Name | Phase | Welsh root |
-|---|--------|-----------------|------------|
-| 1 | Newyth | new moon | newydd (new) |
-| 2 | Egin | waxing crescent | egin (young shoot) |
-| 3 | Hanner | first quarter | hanner (half) |
-| 4 | Bron | waxing gibbous | bron (almost) |
-| 5 | Llawn | full moon | llawn (full) |
-| 6 | Cil | waning gibbous | cil (on the wane) |
-| 7 | Olaf | last quarter | olaf (last) |
-| 8 | Hen | waning crescent | hen (old) |
+|---|--------|-----------------|--------------------|
+| 1 | Neyd   | new moon        | newydd (new)       |
+| 2 | Egin   | waxing crescent | egin (young shoot) |
+| 3 | Hanr   | first quarter   | hanner (half)      |
+| 4 | Bron   | waxing gibbous  | bron (almost)      |
+| 5 | Llan   | full moon       | llawn (full)       |
+| 6 | Cill   | waning gibbous  | cil (on the wane)  |
+| 7 | Olaf   | last quarter    | olaf (last)        |
+| 8 | Henn   | waning crescent | hen (old)          |
 
-**Days** (`Dyth` = anglicized *dydd*, "day", + anglicized element):
+**Days** (anglicized element + `dyth`, the anglicized *dydd*, "day"):
 
-| # | Name | Element | Welsh root |
+| # | Name       | Element | Welsh root |
 |---|------------|---------|------------|
-| 1 | Dyth Tan | fire | tân |
-| 2 | Dyth Gwint | wind | gwynt |
-| 3 | Dyth Dur | water | dŵr |
-| 4 | Dyth Dair | earth | daear |
+| 1 | Tanndyth   | fire    | tân        |
+| 2 | Gwindyth   | wind    | gwynt      |
+| 3 | Durrdyth   | water   | dŵr        |
+| 4 | Dairdyth   | earth   | daear      |
 
 **Watches** (four per day, in order):
 
-| # | Name | Meaning | Welsh root |
+| # | Name   | Meaning | Welsh root |
 |---|--------|---------|------------|
-| 1 | Gwawr | dawn | gwawr |
-| 2 | Uchel | high | uchel |
-| 3 | Cyfnos | dusk | cyfnos |
-| 4 | Dwfn | deep | dwfn |
+| 1 | Dawn | dawn | gwawr |
+| 2 | Noon | high | uchel |
+| 3 | Dusk | dusk | cyfnos |
+| 4 | Dark | deep | dwfn |
 
-**Dateline rendering:** *"Dyth Dur of the Llawn week of Saith, the Uchel watch."*
+**Dateline rendering:** *"Durrdyth of the Llan week of Saith, the Noon watch."*
 
 **Years:** the schema has an optional `year` integer; it is omitted from
 frontmatter and hidden from display until the story needs one. No era name yet.
@@ -71,9 +72,9 @@ date: 2026-07-09          # real-world authoring date (unchanged)
 sources: ["2026-07-09-the-par-fish-plan"]
 vvell:
   cycle: 7                # Saith
-  week: 5                 # Llawn
-  day: 3                  # Dyth Dur
-  watch: 2                # Uchel
+  week: 5                 # Llan
+  day: 3                  # Durrdyth
+  watch: 2                # Noon
   # year: (optional, omitted for now)
 ```
 
