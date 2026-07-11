@@ -15,7 +15,7 @@ in the Dispatches, Bestiary, Peoples, Politics, and Lake sections. The author re
 and approves what it proposes before anything is shelved.
 
 Nothing is hidden about this arrangement. Every raw session is published,
-unedited, in [Freewrites](/freewrites/) — and each polished entry cites the
+unedited, in [Freewrites](/vvell/freewrites/) — and each polished entry cites the
 sessions it was worked up from in a Sources note at its foot, so you can always
 read the original and judge the distance between.
 
