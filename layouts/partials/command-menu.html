@@ -1,10 +1,13 @@
 {{/*
-  Command menu — Vvell (project home) link, then the project's sections ordered
-  by menu_weight, with the archive's status readout (location, survey date)
+  Command menu — Vvell (project home) link, then the story group (every
+  dispatch in story order; menu.js windows the list to the reader's position,
+  CSS shows the first 10 by default), then the archive sections ordered by
+  menu_weight, with the archive's status readout (location, survey date)
   ruled off at the foot of the same sheet. Tolerant of an empty content tree.
 */}}
 {{- $page := . -}}
 {{- $vvell := site.GetPage "/vvell" -}}
+{{- $dispatches := site.GetPage "/vvell/dispatches" -}}
 <div class="window command-menu">
   <nav class="command-menu__nav" aria-label="Command menu">
     <ul class="command-menu__home">
@@ -16,8 +19,45 @@
         </a>
       </li>
     </ul>
+    {{- with $dispatches }}
+    {{- $ordered := partialCached "vvell/story-order.html" . .RelPermalink }}
+    <ul class="command-menu__story" data-story-nav>
+      <li class="command-menu__story-head">
+        <a href="{{ .RelPermalink }}"
+           data-help="{{ with .Params.summary }}{{ . }}{{ else }}{{ .Title }}{{ end }}"
+           {{ if eq $page . }}aria-current="page"{{ end }}>
+          <span class="menu-label">{{ .Title }}</span>
+        </a>
+      </li>
+      <li class="command-menu__story-earlier" hidden data-story-earlier>
+        <a href="{{ .RelPermalink }}"
+           data-help="The dispatches before this point live in the contents.">
+          <span class="menu-label">earlier dispatches&hellip;</span>
+        </a>
+      </li>
+      {{- range $i, $p := $ordered }}
+      <li class="command-menu__story-item{{ if ge $i 10 }} command-menu__story-item--beyond{{ end }}"
+          data-story-index="{{ $i }}">
+        <a href="{{ $p.RelPermalink }}"
+           data-help="{{ with $p.Params.summary }}{{ . }}{{ else }}{{ $p.Title }}{{ end }}"
+           {{ if eq $page.RelPermalink $p.RelPermalink }}aria-current="page"{{ end }}>
+          <span class="menu-label">{{ add $i 1 }} &middot; {{ $p.Title }}</span>
+        </a>
+      </li>
+      {{- end }}
+      {{- with index $ordered 0 }}
+      <li class="command-menu__story-resume" data-story-resume>
+        <a href="{{ .RelPermalink }}"
+           data-help="Start the story from the first dispatch.">
+          <span class="menu-label">Begin</span>
+        </a>
+      </li>
+      {{- end }}
+    </ul>
+    {{- end }}
     {{- $sections := slice }}
     {{- with $vvell }}{{ $sections = sort .Sections "Params.menu_weight" }}{{ end }}
+    {{- with $dispatches }}{{ $sections = where $sections "RelPermalink" "ne" .RelPermalink }}{{ end }}
     {{- if $sections }}
     <ul class="command-menu__sections">
       {{- range $sections }}
