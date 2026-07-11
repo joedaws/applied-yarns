@@ -20,9 +20,29 @@ A lunar year of **16 cycles** (months). Each cycle is one full lunation of
 used as proper names; week and day names are loose anglicizations of Welsh
 roots; watch names are plain English (Welsh roots noted for heritage).
 
-**Cycles** (Welsh numerals one–sixteen, used as proper names):
+**Cycles** (short names derived from the Welsh numerals one–sixteen):
+The following Welsh numerals inspire the names of the cycles (which are like months):
 Un, Dau, Tri, Pedwar, Pump, Chwech, Saith, Wyth, Naw, Deg, Unarddeg, Deuddeg,
 Triarddeg, Pedwarddeg, Pymtheg, Unarbymtheg.
+
+| #  | Name |
+|----|------|
+| 1  | Un   |
+| 2  | Da   |
+| 3  | Ti   | 
+| 4  | Wa   | 
+| 5  | Pu   |
+| 6  | Ce   |
+| 7  | Sa   | 
+| 8  | Wy   | 
+| 9  | Na   |
+| 10 | De   |
+| 11 | Ud   |
+| 12 | Du   |
+| 13 | Ta   |
+| 14 | Pe   |
+| 15 | Py   |
+| 16 | Ar   |
 
 **Weeks** (the eight moon phases, in order through the lunation):
 
@@ -55,7 +75,7 @@ Triarddeg, Pedwarddeg, Pymtheg, Unarbymtheg.
 | 3 | Dusk | dusk | cyfnos |
 | 4 | Dark | deep | dwfn |
 
-**Dateline rendering:** *"Durrdyth of the Llan week of Saith, the Noon watch."*
+**Dateline rendering:** *"Durrdyth of the Llan week of Sa, the Noon watch."*
 
 **Years:** the schema has an optional `year` integer; it is omitted from
 frontmatter and hidden from display until the story needs one. No era name yet.
@@ -71,7 +91,7 @@ summary: "…"
 date: 2026-07-09          # real-world authoring date (unchanged)
 sources: ["2026-07-09-the-par-fish-plan"]
 vvell:
-  cycle: 7                # Saith
+  cycle: 7                # Sa
   week: 5                 # Llan
   day: 3                  # Durrdyth
   watch: 2                # Noon
