@@ -922,7 +922,7 @@ In the intro paragraph block, replace the "Site sections:" bullet:
 ```markdown
 - Site structure: the site root is **Atelier**, a spare landing listing writing
   projects; Vvell lives under `/vvell/`. Vvell's sections: **Dispatches** (a
-  linear serial — Bit Neil's story, read front-to-back MSPA-style with in-world
+  linear serial — Norm Bolo's story, read front-to-back MSPA-style with in-world
   datelines, a big "==>" next link, and a localStorage Resume bookmark),
   **Bestiary** (creatures), **Peoples** (cultures), **Politics** (factions,
   treaties), **The Lake** (mysteries, apocrypha, depth-lore). The in-world
