@@ -47,6 +47,9 @@
 
   <div class="bg-rings" aria-hidden="true"></div>
 
+  {{- $vvell := site.GetPage "/vvell" -}}
+  {{- $inVvell := and $vvell (or (eq . $vvell) (in .Ancestors $vvell)) -}}
+  {{- if $inVvell }}
   <div class="page-grid">
     {{ partial "help-bar.html" . }}
 
@@ -56,6 +59,11 @@
       {{ block "main" . }}{{ end }}
     </main>
   </div>
+  {{- else }}
+  <main id="main" class="atelier-col">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{- end }}
 
   {{ with resources.Get "js/menu.js" }}
     {{ $js := . | minify | fingerprint }}

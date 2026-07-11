@@ -718,3 +718,28 @@ button:focus-visible,
 .sources-window__list a:focus-visible {
   color: var(--ember-hot);
 }
+
+/* ---- Atelier landing (site root, outside the Vvell chrome) ----------------- */
+.atelier-col {
+  width: min(34rem, calc(100% - 2.5rem));
+  margin: 16vh auto 4rem;
+}
+.atelier-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 2rem;
+  letter-spacing: .35em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--bone);
+  text-shadow: 1px 1px 0 rgba(7, 8, 15, .55);
+  margin: 0 0 1.5rem;
+}
+.atelier-window { rotate: -.3deg; }
+.atelier-note {
+  color: var(--ink-soft);
+  font-family: var(--font-ui);
+  margin: 0 0 .75rem;
+  padding-bottom: .6rem;
+  border-bottom: 1px solid var(--rule);
+}

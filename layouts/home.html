@@ -1,19 +1,16 @@
 {{ define "main" }}
-<h1 class="visually-hidden">Vvell &mdash; a fiction archive of the lake</h1>
+<h1 class="atelier-title">Atelier</h1>
 
-<div class="window roster-window">
-  <h2 class="roster-window__title">New to the record</h2>
+<div class="window atelier-window">
+  <p class="atelier-note">{{ .Params.summary }}</p>
   <ul class="roster-window__list">
-    {{- $roster := where site.RegularPages "Section" "ne" "" }}
-    {{- $roster = where $roster "Params.raw" "ne" true }}
-    {{- $entries := first 6 $roster.ByDate.Reverse }}
-    {{- range $entries }}
+    {{- range site.Home.Sections }}
       {{ partial "entry-row.html" (dict
           "page" .
-          "meta" (printf "%s · %s" .CurrentSection.Title .Params.summary)
+          "meta" (.Params.summary | default .Title)
       ) }}
     {{- else }}
-      <li class="entry-row entry-row--empty">The archivist has not shelved anything yet.</li>
+      <li class="entry-row entry-row--empty">Nothing on the shelf yet.</li>
     {{- end }}
   </ul>
 </div>
