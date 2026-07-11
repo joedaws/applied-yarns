@@ -112,6 +112,9 @@ values during implementation; sequence must preserve their current story order:
 - The story landing reads the key and, if present, renders the Resume row.
 - Progressive enhancement: without JS the site is fully readable; only Resume
   is absent.
+- No consent banner: the bookmark is device-only, never transmitted, and
+  strictly necessary for a user-facing feature — the exempt category under
+  ePrivacy/GDPR. Optional in-voice disclosure line on the About page instead.
 
 ## 5. Multi-project restructure
 
