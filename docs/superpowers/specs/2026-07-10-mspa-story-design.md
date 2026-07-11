@@ -14,12 +14,27 @@ projects can live alongside Vvell.
 
 ## 1. The Vvell calendar (new canon — goes into WORLD.md)
 
-A lunar year of **13 cycles**, each cycle **4 days**, each day **4 watches**.
-All names derive from Welsh; the element day-names are anglicized respellings.
+A lunar year of **16 cycles** (months). Each cycle is one full lunation of
+**8 weeks** (the eight phases of the moon), each week **4 days**, each day
+**4 watches** — a 32-day cycle, a 512-day year. All names derive from Welsh;
+they are anglicized respellings (convention: *dd* → *th*, diacritics dropped).
 
-**Cycles** (Welsh numerals one–thirteen, used as proper names):
+**Cycles** (Welsh numerals one–sixteen, used as proper names):
 Un, Dau, Tri, Pedwar, Pump, Chwech, Saith, Wyth, Naw, Deg, Unarddeg, Deuddeg,
-Triarddeg.
+Triarddeg, Pedwarddeg, Pymtheg, Unarbymtheg.
+
+**Weeks** (the eight moon phases, in order through the lunation):
+
+| # | Name | Phase | Welsh root |
+|---|--------|-----------------|------------|
+| 1 | Newyth | new moon | newydd (new) |
+| 2 | Egin | waxing crescent | egin (young shoot) |
+| 3 | Hanner | first quarter | hanner (half) |
+| 4 | Bron | waxing gibbous | bron (almost) |
+| 5 | Llawn | full moon | llawn (full) |
+| 6 | Cil | waning gibbous | cil (on the wane) |
+| 7 | Olaf | last quarter | olaf (last) |
+| 8 | Hen | waning crescent | hen (old) |
 
 **Days** (`Dyth` = anglicized *dydd*, "day", + anglicized element):
 
@@ -39,7 +54,7 @@ Triarddeg.
 | 3 | Cyfnos | dusk | cyfnos |
 | 4 | Dwfn | deep | dwfn |
 
-**Dateline rendering:** *"Dyth Dur of Saith, the Uchel watch."*
+**Dateline rendering:** *"Dyth Dur of the Llawn week of Saith, the Uchel watch."*
 
 **Years:** the schema has an optional `year` integer; it is omitted from
 frontmatter and hidden from display until the story needs one. No era name yet.
@@ -56,12 +71,13 @@ date: 2026-07-09          # real-world authoring date (unchanged)
 sources: ["2026-07-09-the-par-fish-plan"]
 vvell:
   cycle: 7                # Saith
+  week: 5                 # Llawn
   day: 3                  # Dyth Dur
   watch: 2                # Uchel
   # year: (optional, omitted for now)
 ```
 
-Ordering is the tuple (year, cycle, day, watch) computed in templates — no
+Ordering is the tuple (year, cycle, week, day, watch) computed in templates — no
 hand-maintained `weight`. Two dispatches may share a day if their watches
 differ; two dispatches must not share the same full tuple (a build-time
 `errorf`/`warnf` in the template guards against ties).
@@ -82,7 +98,7 @@ values during implementation; sequence must preserve their current story order:
 **Story landing (`/vvell/dispatches/`):**
 - "Begin" → first entry.
 - "Resume — <title>" → shown only when a bookmark exists (see §4).
-- Table of contents: all entries in story order, grouped by cycle and day,
+- Table of contents: all entries in story order, grouped by cycle, then week,
   each row showing dateline + title. Rows the reader has passed need no special
   marking in v1.
 
