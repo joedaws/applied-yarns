@@ -45,6 +45,24 @@ investigate. (Unnamed in sessions before 2026-07-09.)
 workers historically apt to try to leave. As of July 2026, rumored to be in uprising —
 and the rumor is being taken seriously.
 
+## The calendar
+
+The known world keeps lunar time. A year is **16 cycles**; each cycle is one
+full lunation of **8 weeks**; each week is **4 days**; each day is **4
+watches** — a 32-day cycle and a 512-day year.
+
+- **Cycles**, in order: Un, Da, Ti, Wa, Pu, Ce, Sa, Wy, Na, De, Ud, Du, Ta,
+  Pe, Py, Ar.
+- **Weeks**, the eight phases of the moon: Neyd (new), Egin (first sliver),
+  Hanr (first quarter), Bron (waxing gibbous), Llan (full), Cill (waning
+  gibbous), Olaf (last quarter), Henn (old moon).
+- **Days**: Tanndyth (fire), Gwindyth (wind), Durrdyth (water), Dairdyth (earth).
+- **Watches**: Dawn, Noon, Dusk, Dark.
+
+A dateline is written: "Durrdyth of the Llan week of Sa, the Noon watch."
+Years are counted but not yet named in the record. (Real-world dates in
+frontmatter and freewrites are authoring records, not canon time.)
+
 ## Peoples
 
 - **Guildfischers ('fisch)** — the Guild's information gatherers, employed solely to

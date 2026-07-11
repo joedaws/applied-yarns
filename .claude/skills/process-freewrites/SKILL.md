@@ -50,12 +50,16 @@ and re-analyze. Do not re-analyze from scratch while it exists unless told to.
 
 1. Update `WORLD.md` with the approved canon items, matching its existing
    category structure and entry style.
-2. Write each approved entry to `content/<section>/<slug>.md` with frontmatter:
+2. Write each approved entry to `content/vvell/<section>/<slug>.md` with frontmatter:
    `title`, `summary` (≤120 chars, evocative — it becomes the on-screen help-bar
    text), `date` (today), and `sources: ["<freewrite-slug>", ...]`.
+   Dispatches additionally require the in-world date (see WORLD.md, "The
+   calendar"): `vvell: {cycle, week, day, watch}` (all 1-indexed integers).
+   Propose a date that continues the story timeline in PROPOSAL.md and let
+   the author confirm or adjust it.
    - Match the established voice of the target section's existing entries.
    - Every proper noun must exist in `WORLD.md` after step 1.
-3. Move each inbox freewrite to `content/freewrites/<YYYY-MM-DD>-<slug>.md`:
+3. Move each inbox freewrite to `content/vvell/freewrites/<YYYY-MM-DD>-<slug>.md`:
    - `<YYYY-MM-DD>` is a date found in the filename or file, else today.
    - `<slug>` is derived from the filename or content; if the target filename
      already exists, append `-2`, `-3`, …— never overwrite.
@@ -77,7 +81,7 @@ instruction during both phases; where a note conflicts with the defaults above,
 the note wins.
 
 - **Dispatches are the primary story mechanism.** Narrative from freewrites lands in
-  `content/dispatches/` (formerly `tales/`). For now every dispatch is written in
+  `content/vvell/dispatches/` (formerly `tales/`). For now every dispatch is written in
   third person, close on Bit Neil — never another POV character without asking.
 - **Short character names.** The author prefers short names (Bit, not Norbit; Jo,
   not Joan). Flag any long name in a freewrite as a candidate to shorten in the

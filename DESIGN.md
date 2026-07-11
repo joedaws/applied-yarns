@@ -13,8 +13,15 @@ and `assets/` are Hugo-specific.
 
 - **The Vvell**: an immense, perfectly circular lake with no measured bottom. It dominates
   the known world. Everything orbits it. (All further canon lives in `WORLD.md`.)
-- Site sections: **Dispatches** (Bit Neil's stories from the field — the primary story mechanism), **Bestiary** (creatures), **Peoples** (cultures),
-  **Politics** (factions, treaties), **The Lake** (mysteries, apocrypha, depth-lore).
+- Site structure: the site root is **Atelier**, a spare landing listing writing
+  projects; Vvell lives under `/vvell/`. Vvell's sections: **Dispatches** (a
+  linear serial — Norm Bolo's story, read front-to-back MSPA-style with in-world
+  datelines, a big "==>" next link, and a localStorage Resume bookmark),
+  **Bestiary** (creatures), **Peoples** (cultures), **Politics** (factions,
+  treaties), **The Lake** (mysteries, apocrypha, depth-lore). The in-world
+  calendar is canon in `WORLD.md`; its name tables live in
+  `data/vvell/calendar.yaml`; full mechanics in
+  `docs/superpowers/specs/2026-07-10-mspa-story-design.md`.
 
 ## Design tokens
 

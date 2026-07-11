@@ -18,3 +18,6 @@ Nothing is hidden about this arrangement. Every raw session is published,
 unedited, in [Freewrites](/freewrites/) — and each polished entry cites the
 sessions it was worked up from in a Sources note at its foot, so you can always
 read the original and judge the distance between.
+
+The archive remembers your place in the dispatches; that memory lives in your
+own browser and never leaves it.
