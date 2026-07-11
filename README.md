@@ -17,7 +17,7 @@ hugo               # production build into public/
 ## Writing for Vvell
 
 All content is plain Markdown with minimal frontmatter under `content/`, in five
-sections: `dispatches/` (Bit Neil's stories from the field), `bestiary/` (creatures), `peoples/` (cultures),
+sections: `dispatches/` (Norm Bolo's stories from the field), `bestiary/` (creatures), `peoples/` (cultures),
 `politics/` (factions and treaties), `lake/` (mysteries and apocrypha about the Vvell
 itself).
 

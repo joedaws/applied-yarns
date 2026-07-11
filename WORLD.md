@@ -8,15 +8,15 @@ here first; when inventing something new, log it here.
 
 - **The Vvell** — an immense, perfectly circular lake with no measured bottom, ringed on
 all sides by cliffs, around which a few civilizations have come and gone. It is fed by
-the river Aber, which falls into it in a great waterfall below Step — a key feature of
+the Tributary, which falls into it in a great waterfall below Step — a key feature of
 the geography and known to everyone on the shore.
 - **A Stillness** — periods when the wind suddenly stops and the Vvell's water goes
 bizarrely still. Fish disappear for the duration. Most common near the western shore,
-by the Still Desert, though no wind or sandstorm is ever seen to cause or end it.
-A stillness usually affects large portions of the lake simutaneously but can be localized.
+by the Unshifting Dunes, though no wind or sandstorm is ever seen to cause or end it.
+A Stillness usually affects large portions of the lake simutaneously but can be localized.
 - **A Commotion** — periods when the wind suddenly gales and the Vvell's water churns
 with waves more appropriate for an ocean rather than a lake. Despite the chaos
-many fish have adapted to commotion and although dangerous it is a time fishers
+many fish have adapted to a Commotion and although dangerous it is a time fishers
 can bring in giant hauls of fish. Most common on the Eastern side of the lake.
 Affects large portions but usually not the entirely lake during any given event.
 
@@ -25,21 +25,21 @@ Affects large portions but usually not the entirely lake during any given event.
 - **The Tributary** — the major river of the region. It runs down from the
 mountain principalities and pours into the Vvell as a great waterfall at Step.
 Goods travel up and down it; it is the Vvell's artery of trade.
-- **Step** — the great trade city atop the eastern cliff, beside the Aber's waterfall.
+- **Step** — the great trade city atop the eastern cliff, beside the Tributary's waterfall.
 It serves as the lake's major port by way of the Guild-controlled sluice system, which
 carries boats between the lake below and the river above and regulates the water level
 of Step's canals. The city is threaded with canals and holds the great store rooms —
 giant boat docks joined to the river by wide canals.
-- **The unshifting Dunes** — Dunes so tall they are visible from ships sailing near
+- **The Unshifting Dunes** — Dunes so tall they are visible from ships sailing near
 the Western shore of the lake. The sands of the dunes never appear to move like other deserts
-know throughout the world and remain frozen like they were made of stone. 
-the desert shows almost no dynamic weather. Only a few settlements of desert folk are visible from the
+know throughout the world and remain frozen like they were made of stone.
+The desert shows almost no dynamic weather. Only a few settlements of desert folk are visible from the
 western rim, and some Guild members doubt any life exists beyond them.
 - **Crag** — the rock-cut fishing hamlet south of Step, built directly into the cliff
 rock. Its only trade is its catch, sold through the Guild's distribution contracts;
 generations of Guild pressure have left the villagers wary of any 'fisch, and a Guild
 boat tying up can expect lies or at least the bent truth. As of July 2026 it has
-suffered a month-long Still and a near-zero haul; Bit Neil has been sent to
+suffered a month-long Stillness and a near-zero haul; Norm Bolo has been sent to
 investigate. (Unnamed in sessions before 2026-07-09.)
 - **The Guild mines** — the Guild's mining operations upriver, chronically tense, their
 workers historically apt to try to leave. As of July 2026, rumored to be in uprising —
@@ -93,21 +93,21 @@ to weigh how reliable a rumor is.
 until he sees a chance to turn someone into an underling or get leverage on them; a
 loan from Karl comes with a favor attached, and the favor may not be to your liking.
 Knew Gary in the old days. A former 'fisch, but it is unknown why he was reassigned to a shore post
-in step.
+in Step.
 - **Desert folk** — the people of the sparse settlements at the Vvell's western edge,
-visible from the rim of the Still Desert. Little else is recorded of them.
+visible from the rim of the Unshifting Dunes. Little else is recorded of them.
 
 ## Bestiary
 
 - **Skillet fish** — a wonderfully colored schooling fish, prized eating and best fried
 where oil can be spared. The flesh is light, white, and mild; fine bones survive
 filleting, so children dislike having to spit them out. Schools grow scarce during a
-stillness. Crag's livelihood depends heavily on them.
+Stillness. Crag's livelihood depends heavily on them.
 
 ## Politics & customs
 
 - **The Guild** — the most powerful of Step's industries. It controls the flow of goods
-from every municipality around the lake and their transport up the Aber to the lands
+from every municipality around the lake and their transport up the Tributary to the lands
 beyond the mountains, and it controls the great sluice system. It runs mines upriver,
 holds distribution contracts with the lake's fishing villages, and maintains an
 extensive information network — the 'fisch — to protect all of it.

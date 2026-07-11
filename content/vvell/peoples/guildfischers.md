@@ -21,9 +21,9 @@ Sketching is expected of them, though not all of them are good at it, and the Gu
 said to be patient about this in the way it is patient about nothing else.
 
 There is no formal end to the work. A 'fisch rows until age or the lake decides
-otherwise; those the age gets first settle near the canals of Jin, close enough to the
+otherwise; those the age gets first settle near the canals of Step, close enough to the
 water to smell it, and are consulted by the working young as a kind of second archive.
 Ask one of these retired men whether he misses it and he will tell you, with some heat,
 that he never left — the boat left.
 
-The records in this archive come from one such 'fisch, who signs himself BN.
+The records in this archive come from one such 'fisch, who signs himself NB.

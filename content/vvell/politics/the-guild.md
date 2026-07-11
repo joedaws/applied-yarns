@@ -5,9 +5,9 @@ date: 2026-07-08
 sources: ["2026-07-08-the-guild-and-the-wanders"]
 ---
 
-Many industries have sprung up in Jin; one of them owns the rest. The Guild controls
+Many industries have sprung up in Step; one of them owns the rest. The Guild controls
 the flow of goods from every municipality around the lake and their carriage up the
-Aber to the principalities and kingdoms beyond the mountains. More to the point, it
+Tributary to the principalities and kingdoms beyond the mountains. More to the point, it
 controls the great sluice system — the only way a boat moves between the Vvell and the
 river above — and whoever holds the sluices does not need to win arguments about
 anything else.
@@ -15,7 +15,7 @@ anything else.
 The holdings follow from that fact the way water follows a channel. Mines upriver,
 whose workers have always been apt to try to leave and whose output the Guild cannot
 do without. Distribution contracts with the fishing villages of the lake, who sell
-through the Guild or, in practice, do not sell. The great store rooms in Jin's canals,
+through the Guild or, in practice, do not sell. The great store rooms in Step's canals,
 where cargo and credentials are weighed with equal care.
 
 Power on this scale collects enemies the way a hull collects weed. There are factions —

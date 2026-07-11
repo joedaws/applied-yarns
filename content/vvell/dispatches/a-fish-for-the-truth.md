@@ -1,6 +1,6 @@
 ---
 title: "A Fish for the Truth"
-summary: "Gom warns that Guild paper buys only lies in Ceol — but a school of Par fish might buy the truth."
+summary: "Gary warns that Guild paper buys only lies in Crag — but a school of Skillet fish might buy the truth."
 date: 2026-07-09
 sources: ["2026-07-09-the-par-fish-plan"]
 vvell:
@@ -10,65 +10,65 @@ vvell:
   watch: 1   # Dawn
 ---
 
-Gom Grunde had every right to be a bitter man, and had declined.
+Gary Grun had every right to be a bitter man, and had declined.
 
 The story the canals told was the one about his arms — decades a 'fisch, until he
-grew too weak to handle a boat alone. Bit had visited often enough to have been
+grew too weak to handle a boat alone. Norm had visited often enough to have been
 given, once, and late in an evening, the other one. A 'fisch's whole craft is telling
 truth from fiction, and at the bottom of the craft there is only judgement; a streak
-of bad luck had left Gom with a few too many bad calls, and the Guild forgives a
+of bad luck had left Gary with a few too many bad calls, and the Guild forgives a
 wrong call the way the lake forgives a wrong step. They had terminated him and taken
 back the ship he loved. He had climbed down into the stilt house over the canal and
-somehow kept his humor, which Bit privately held to be the most impressive thing he
+somehow kept his humor, which Norm privately held to be the most impressive thing he
 had ever watched a man do.
 
 The old man was in his chair out front, so there was no arriving unseen.
 
-"How goes it, little Bit. You don't look well."
+"How goes it, little Norm. You don't look well."
 
-He didn't feel well. A Still a month long was not a thing he had heard of, not from
-Gom, not from anyone. "I'm off south, to the hamlet, about this Still of theirs. Jo
+He didn't feel well. A Stillness a month long was not a thing he had heard of, not from
+Gary, not from anyone. "I'm off south, to the hamlet, about this Stillness of theirs. Joan
 thinks it may not exist — that they want a way around the Guild for their trade, and
-the Still is a curtain to sell behind."
+the Stillness is a curtain to sell behind."
 
-"Then I'll tell you a bit about my time there." Gom had been to the hamlet in the
+"Then I'll tell you a bit about my time there." Gary had been to the hamlet in the
 days before he ever signed on as a 'fisch, and even then, he said, they were wary of
 a 'fisch spying on fishermen. "They're a decent enough people. But the Guild has
 leaned on them for generations, and it's hard for them to trust anyone passing
 through. Turn up in that fine Guild boat of yours and you'll get lies, or at least
 the bent truth."
 
-That gave Bit pause. Most people around the shore didn't feel the Guild's weight
-from one day to the next, which was why an interview usually worked. Ceol's whole
+That gave Norm pause. Most people around the shore didn't feel the Guild's weight
+from one day to the next, which was why an interview usually worked. Crag's whole
 trade was its catch, sold through the Guild — a living unpredictable enough before
-anyone added a rolling Still to it. Of course they felt the weight. Of course they
+anyone added a rolling Stillness to it. Of course they felt the weight. Of course they
 wouldn't talk.
 
-"A 'fisch shouldn't go out of his way to spy on a fisher anyway," Gom said. "Kinder
-spirits, if only in name." He was watching Bit's face, and whatever despair was on
+"A 'fisch shouldn't go out of his way to spy on a fisher anyway," Gary said. "Kinder
+spirits, if only in name." He was watching Norm's face, and whatever despair was on
 it, he'd read. "Look. They may hate you. But if there's one thing that village would
-love, it's information. Scout them a reliable school of Par fish, and someone down
-there will help you get a proper look at their Still."
+love, it's information. Scout them a reliable school of Skillet fish, and someone down
+there will help you get a proper look at their Stillness."
 
-It was simple enough that Bit was upset with himself for not having thought of it.
+It was simple enough that Norm was upset with himself for not having thought of it.
 The 'fisch trade in information; hand a man some of his own and even a Guild
 credential stops smelling quite so strongly.
 
 So the plan made itself. Fishing gear from the store rooms, a seasoning that went
-well with Par — and the finder, the alchemical thing for spotting Par schools that
+well with Skillet fish — and the finder, the alchemical thing for spotting Skillet schools that
 the Guild's alchemists had lately cooked up. Alchemy had taken hold in the Guild only
-after they'd put Gom out, so the device meant nothing to him; the man who kept it
-meant a great deal. Bit's papers from Jo covered regular supplies. The finder was not
-regular supplies. The finder was under Kar.
+after they'd put Gary out, so the device meant nothing to him; the man who kept it
+meant a great deal. Norm's papers from Joan covered regular supplies. The finder was not
+regular supplies. The finder was under Karl.
 
-"You knew Kar, back then. Anything he likes? Anything that might sway him to loan it
+"You knew Karl, back then. Anything he likes? Anything that might sway him to loan it
 out?"
 
-Gom's face went more serious than Bit was used to seeing it. "The thing about Kar is,
+Gary's face went more serious than Norm was used to seeing it. "The thing about Karl is,
 he's a nice enough fellow until he sees a chance to make someone an underling, or get
 a hook in them. He'll loan you the finder. He'll ask a favor for it, and you may not
 like the favor."
 
-Bit didn't see that he had a choice. The only way to Ceol was the Guild boat, and if
-the Still was real, the villagers would be dying for a hint of where the Par had
+Norm didn't see that he had a choice. The only way to Crag was the Guild boat, and if
+the Stillness was real, the villagers would be dying for a hint of where the Skillet fish had
 gone.
