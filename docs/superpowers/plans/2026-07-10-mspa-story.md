@@ -344,7 +344,7 @@ git commit -m "feat: Atelier root landing; FF9 chrome scoped to Vvell pages"
 
 **Interfaces:**
 - Consumes: content paths from Task 1.
-- Produces: `site.Data.vvell.calendar` with keys `cycles` (16), `weeks` (8), `days` (4), `watches` (4), all 1-indexed by convention (`index list (sub n 1)`); partial `vvell/dateline.html` — context: a dispatch Page, returns the dateline string, `errorf`s if `vvell` params are missing; named layout `dispatch` applied to all dispatch pages via cascade. Task 4 rewrites `layouts/dispatch.html`; Task 5 relies on the dateline partial and the frontmatter schema.
+- Produces: `hugo.Data.vvell.calendar` with keys `cycles` (16), `weeks` (8), `days` (4), `watches` (4), all 1-indexed by convention (`index list (sub n 1)`); partial `vvell/dateline.html` — context: a dispatch Page, returns the dateline string, `errorf`s if `vvell` params are missing; named layout `dispatch` applied to all dispatch pages via cascade. Task 4 rewrites `layouts/dispatch.html`; Task 5 relies on the dateline partial and the frontmatter schema.
 
 - [ ] **Step 1: Create `data/vvell/calendar.yaml`**
 
@@ -365,7 +365,7 @@ watches: ["Dawn", "Noon", "Dusk", "Dark"]
   "Durrdyth of the Llan week of Sa, the Noon watch."
   Context: the dispatch Page. Fails the build if the vvell date is missing.
 */ -}}
-{{- $cal := site.Data.vvell.calendar -}}
+{{- $cal := hugo.Data.vvell.calendar -}}
 {{- $d := .Params.vvell -}}
 {{- if not $d -}}
   {{- errorf "vvell/dateline: %s has no vvell date frontmatter" .File.Path -}}
@@ -758,7 +758,7 @@ cascade:
   {{ end }}
 
   <ul class="list-window__list">
-    {{- $cal := site.Data.vvell.calendar -}}
+    {{- $cal := hugo.Data.vvell.calendar -}}
     {{- $lastCycle := 0 -}}
     {{- $lastWeek := 0 -}}
     {{- range $ordered }}
