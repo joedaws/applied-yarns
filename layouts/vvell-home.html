@@ -1,0 +1,24 @@
+{{ define "main" }}
+<h1 class="visually-hidden">Vvell &mdash; a fiction archive of the lake</h1>
+
+<div class="window roster-window">
+  <h2 class="roster-window__title">New to the record</h2>
+  <ul class="roster-window__list">
+    {{- $roster := slice }}
+    {{- range .Sections }}
+      {{- range .RegularPagesRecursive }}
+        {{- if ne .Params.raw true }}{{ $roster = $roster | append . }}{{ end }}
+      {{- end }}
+    {{- end }}
+    {{- $entries := first 6 (sort $roster "Date" "desc") }}
+    {{- range $entries }}
+      {{ partial "entry-row.html" (dict
+          "page" .
+          "meta" (printf "%s · %s" .CurrentSection.Title .Params.summary)
+      ) }}
+    {{- else }}
+      <li class="entry-row entry-row--empty">The archivist has not shelved anything yet.</li>
+    {{- end }}
+  </ul>
+</div>
+{{ end }}

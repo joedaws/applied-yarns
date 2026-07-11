@@ -10,7 +10,7 @@
   <a class="entry-row__link"
      href="{{ $p.RelPermalink }}"
      data-help="{{ with $p.Params.summary }}{{ . }}{{ else }}{{ $p.Title }}{{ end }}">
-    <span class="entry-row__emblem">{{ partial "emblem.html" $p.Section }}</span>
+    <span class="entry-row__emblem">{{ partial "emblem.html" (path.Base $p.CurrentSection.RelPermalink) }}</span>
     <span class="entry-row__body">
       <span class="entry-row__title">{{ $p.Title }}</span>
       <span class="entry-row__meta">{{ .meta }}</span>

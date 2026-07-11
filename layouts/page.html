@@ -20,7 +20,7 @@
   <p class="sources-window__note">Worked up from the raw freewriting sessions:</p>
   <ul class="sources-window__list">
     {{- range . }}
-      {{- with site.GetPage (printf "/freewrites/%s" .) }}
+      {{- with site.GetPage (printf "/vvell/freewrites/%s" .) }}
       <li>
         <a href="{{ .RelPermalink }}"
            data-help="{{ with .Params.summary }}{{ . }}{{ else }}{{ .Title }}{{ end }}">

@@ -1,21 +1,23 @@
 {{/*
-  Command menu — Vvell (home) link, then the five sections ordered by menu_weight,
-  with the archive's status readout (location, survey date) ruled off
-  at the foot of the same sheet. Tolerant of an empty content tree.
+  Command menu — Vvell (project home) link, then the project's sections ordered
+  by menu_weight, with the archive's status readout (location, survey date)
+  ruled off at the foot of the same sheet. Tolerant of an empty content tree.
 */}}
 {{- $page := . -}}
+{{- $vvell := site.GetPage "/vvell" -}}
 <div class="window command-menu">
   <nav class="command-menu__nav" aria-label="Command menu">
     <ul class="command-menu__home">
       <li>
-        <a href="{{ "/" | relLangURL }}"
+        <a href="{{ "/vvell/" | relLangURL }}"
            data-help="Return to the main menu. The lake keeps the rest."
-           {{ if $page.IsHome }}aria-current="page"{{ end }}>
+           {{ if eq $page $vvell }}aria-current="page"{{ end }}>
           <span class="menu-label">Vvell</span>
         </a>
       </li>
     </ul>
-    {{- $sections := sort site.Sections "Params.menu_weight" }}
+    {{- $sections := slice }}
+    {{- with $vvell }}{{ $sections = sort .Sections "Params.menu_weight" }}{{ end }}
     {{- if $sections }}
     <ul class="command-menu__sections">
       {{- range $sections }}
@@ -31,9 +33,9 @@
     {{- end }}
     <ul class="command-menu__home">
       <li>
-        <a href="{{ "/about/" | relLangURL }}"
+        <a href="{{ "/vvell/about/" | relLangURL }}"
            data-help="How this archive is made, and where the raw freewrites live."
-           {{ if eq $page.RelPermalink ("/about/" | relLangURL) }}aria-current="page"{{ end }}>
+           {{ if eq $page.RelPermalink ("/vvell/about/" | relLangURL) }}aria-current="page"{{ end }}>
           <span class="menu-label">About</span>
         </a>
       </li>

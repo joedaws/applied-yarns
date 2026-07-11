@@ -1,6 +1,6 @@
 baseURL = 'https://example.org/'
 locale = 'en-us'
-title = 'Vvell'
+title = 'Atelier'
 
 # No taxonomies or feeds in this archive.
 disableKinds = ['taxonomy', 'term', 'RSS']
@@ -11,4 +11,4 @@ disableKinds = ['taxonomy', 'term', 'RSS']
       unsafe = false
 
 [params]
-  description = "Vvell — a fiction archive for the world of an unfathomable lake."
+  description = "Atelier — a shelf of writing projects. Home of Vvell, a fiction archive of an unfathomable lake."
