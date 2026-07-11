@@ -1,0 +1,31 @@
+{{- /*
+  Returns the section's dispatches as a slice of Pages in story order,
+  sorted by the in-world date tuple (year, cycle, week, day, watch).
+  Context: the dispatches section Page. Use via partialCached keyed on the
+  section's RelPermalink.
+*/ -}}
+{{- $entries := slice -}}
+{{- range .RegularPages -}}
+  {{- $d := .Params.vvell -}}
+  {{- if not $d -}}
+    {{- errorf "vvell/story-order: %s has no vvell date frontmatter" .File.Path -}}
+  {{- else -}}
+    {{- $key := sub (int $d.watch) 1 -}}
+    {{- $key = add $key (mul (sub (int $d.day) 1) 4) -}}
+    {{- $key = add $key (mul (sub (int $d.week) 1) 16) -}}
+    {{- $key = add $key (mul (sub (int $d.cycle) 1) 128) -}}
+    {{- $key = add $key (mul (int ($d.year | default 0)) 2048) -}}
+    {{- $entries = $entries | append (dict "key" $key "page" .) -}}
+  {{- end -}}
+{{- end -}}
+{{- $entries = sort $entries "key" -}}
+{{- $pages := slice -}}
+{{- $last := dict "key" -1 -}}
+{{- range $entries -}}
+  {{- if eq .key $last.key -}}
+    {{- warnf "vvell/story-order: %s and %s share the same in-world date" $last.page.File.Path .page.File.Path -}}
+  {{- end -}}
+  {{- $last = . -}}
+  {{- $pages = $pages | append .page -}}
+{{- end -}}
+{{- return $pages -}}

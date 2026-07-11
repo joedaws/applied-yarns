@@ -1,4 +1,12 @@
 {{ define "main" }}
+{{- $self := . -}}
+{{- $ordered := partialCached "vvell/story-order.html" .CurrentSection .CurrentSection.RelPermalink -}}
+{{- $idx := -1 -}}
+{{- range $i, $p := $ordered }}{{ if eq $p.RelPermalink $self.RelPermalink }}{{ $idx = $i }}{{ end }}{{ end -}}
+{{- $prevPage := false -}}
+{{- if gt $idx 0 }}{{ $prevPage = index $ordered (sub $idx 1) }}{{ end -}}
+{{- $nextPage := false -}}
+{{- if and (ge $idx 0) (lt (add $idx 1) (len $ordered)) }}{{ $nextPage = index $ordered (add $idx 1) }}{{ end -}}
 <article class="window window--deep prose-window">
   <h1 class="page-title">{{ .Title }}</h1>
   <p class="prose-meta">
@@ -33,26 +41,38 @@
 </aside>
 {{ end }}
 
-<nav class="window footer-nav" aria-label="Entry navigation">
+{{ with $nextPage }}
+<a class="window story-next" href="{{ .RelPermalink }}"
+   data-help="{{ with .Params.summary }}{{ . }}{{ else }}{{ .Title }}{{ end }}">
+  <span class="story-next__arrow">==&gt;</span>
+  <span class="story-next__date">{{ partial "vvell/dateline.html" . }}</span>
+</a>
+{{ else }}
+<p class="window story-next story-next--end">
+  <span class="story-next__date">to be continued &mdash;</span>
+</p>
+{{ end }}
+
+<nav class="window footer-nav" aria-label="Story navigation">
   <ul>
     <li class="footer-nav__prev">
-      {{ with .PrevInSection }}
+      {{ with $prevPage }}
         <a href="{{ .RelPermalink }}" data-help="{{ with .Params.summary }}{{ . }}{{ else }}{{ .Title }}{{ end }}">
           <span class="menu-label">&#9664; {{ .Title }}</span>
         </a>
       {{ else }}
-        <span class="footer-nav__disabled">&#9664; previous</span>
+        <span class="footer-nav__disabled">&#9664; the beginning</span>
       {{ end }}
     </li>
     <li class="footer-nav__up">
       {{ with .CurrentSection }}
-        <a href="{{ .RelPermalink }}" data-help="Back to {{ .Title }}">
-          <span class="menu-label">Back to {{ .Title }}</span>
+        <a href="{{ .RelPermalink }}" data-help="All dispatches, in story order.">
+          <span class="menu-label">Contents</span>
         </a>
       {{ end }}
     </li>
     <li class="footer-nav__next">
-      {{ with .NextInSection }}
+      {{ with $nextPage }}
         <a href="{{ .RelPermalink }}" data-help="{{ with .Params.summary }}{{ . }}{{ else }}{{ .Title }}{{ end }}">
           <span class="menu-label">{{ .Title }} &#9654;</span>
         </a>
