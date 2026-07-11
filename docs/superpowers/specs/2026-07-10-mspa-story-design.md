@@ -136,6 +136,10 @@ values during implementation; sequence must preserve their current story order:
 - Corrupt/absent localStorage JSON: Resume row simply not rendered (try/catch).
 - Bookmark pointing at a deleted/renamed entry: the link 404s; acceptable for
   v1 (single-author site; slugs rarely change).
+- Bookmark lifetime: localStorage persists across sessions and hard refreshes;
+  it is lost on clearing site data, in private windows, across devices, and in
+  Safari after ~7 days without a visit (ITP). Acceptable — the reader falls
+  back to Begin + the table of contents.
 
 ## 7. Testing
 
