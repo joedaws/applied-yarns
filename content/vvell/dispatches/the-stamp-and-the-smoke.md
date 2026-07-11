@@ -3,6 +3,11 @@ title: "The Stamp and the Smoke"
 summary: "Bit takes his papers south, and stops to ask an old man how much of a rumor to believe."
 date: 2026-07-08
 sources: ["2026-07-08-the-guild-and-the-wanders"]
+vvell:
+  cycle: 7   # Sa
+  week: 5    # Llan
+  day: 1     # Tanndyth
+  watch: 2   # Noon
 ---
 
 The rumor Bit Neil wanted was the mine, and he knew better than to say so.

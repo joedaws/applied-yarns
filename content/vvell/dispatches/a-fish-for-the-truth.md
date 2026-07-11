@@ -3,6 +3,11 @@ title: "A Fish for the Truth"
 summary: "Gom warns that Guild paper buys only lies in Ceol — but a school of Par fish might buy the truth."
 date: 2026-07-09
 sources: ["2026-07-09-the-par-fish-plan"]
+vvell:
+  cycle: 7   # Sa
+  week: 5    # Llan
+  day: 3     # Durrdyth
+  watch: 1   # Dawn
 ---
 
 Gom Grunde had every right to be a bitter man, and had declined.

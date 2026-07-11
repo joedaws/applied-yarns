@@ -2,6 +2,10 @@
 title: "Dispatches"
 summary: "Bit Neil's stories from the field — where the archive's record is actually made."
 menu_weight: 1
+cascade:
+  - layout: dispatch
+    target:
+      kind: page
 ---
 
 The spine of this archive. Each dispatch follows the 'fisch Bit Neil through one

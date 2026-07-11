@@ -1,0 +1,65 @@
+{{ define "main" }}
+<article class="window window--deep prose-window">
+  <h1 class="page-title">{{ .Title }}</h1>
+  <p class="prose-meta">
+    {{- with .CurrentSection -}}
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{- end }}
+    &middot; {{ partial "vvell/dateline.html" . }}
+  </p>
+  <div class="prose-body">
+    {{ .Content }}
+  </div>
+</article>
+
+{{ with .Params.sources }}
+<aside class="window sources-window" aria-label="Sources">
+  <h2 class="sources-window__title">Sources</h2>
+  <p class="sources-window__note">Worked up from the raw freewriting sessions:</p>
+  <ul class="sources-window__list">
+    {{- range . }}
+      {{- with site.GetPage (printf "/vvell/freewrites/%s" .) }}
+      <li>
+        <a href="{{ .RelPermalink }}"
+           data-help="{{ with .Params.summary }}{{ . }}{{ else }}{{ .Title }}{{ end }}">
+          <span class="menu-label">{{ .Title }}</span>
+        </a>
+      </li>
+      {{- else }}
+        {{- warnf "sources: no freewrite found for slug %q" . }}
+      {{- end }}
+    {{- end }}
+  </ul>
+</aside>
+{{ end }}
+
+<nav class="window footer-nav" aria-label="Entry navigation">
+  <ul>
+    <li class="footer-nav__prev">
+      {{ with .PrevInSection }}
+        <a href="{{ .RelPermalink }}" data-help="{{ with .Params.summary }}{{ . }}{{ else }}{{ .Title }}{{ end }}">
+          <span class="menu-label">&#9664; {{ .Title }}</span>
+        </a>
+      {{ else }}
+        <span class="footer-nav__disabled">&#9664; previous</span>
+      {{ end }}
+    </li>
+    <li class="footer-nav__up">
+      {{ with .CurrentSection }}
+        <a href="{{ .RelPermalink }}" data-help="Back to {{ .Title }}">
+          <span class="menu-label">Back to {{ .Title }}</span>
+        </a>
+      {{ end }}
+    </li>
+    <li class="footer-nav__next">
+      {{ with .NextInSection }}
+        <a href="{{ .RelPermalink }}" data-help="{{ with .Params.summary }}{{ . }}{{ else }}{{ .Title }}{{ end }}">
+          <span class="menu-label">{{ .Title }} &#9654;</span>
+        </a>
+      {{ else }}
+        <span class="footer-nav__disabled">next &#9654;</span>
+      {{ end }}
+    </li>
+  </ul>
+</nav>
+{{ end }}
