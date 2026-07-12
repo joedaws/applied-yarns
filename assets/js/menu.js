@@ -6,6 +6,8 @@
 (function () {
   'use strict';
 
+  // Must stay in sync with the no-JS default (`ge $i 10` → --beyond) in
+  // layouts/partials/command-menu.html.
   var WINDOW = 10;
 
   var story = document.querySelector('[data-story-nav]');

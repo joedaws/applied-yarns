@@ -36,6 +36,7 @@
         </a>
       </li>
       {{- range $i, $p := $ordered }}
+      {{- /* Window size 10 must stay in sync with WINDOW in assets/js/menu.js. */}}
       <li class="command-menu__story-item{{ if ge $i 10 }} command-menu__story-item--beyond{{ end }}"
           data-story-index="{{ $i }}">
         <a href="{{ $p.RelPermalink }}"
