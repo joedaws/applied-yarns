@@ -47,6 +47,9 @@
       pill.setAttribute('href', here.getAttribute('href'));
       pill.setAttribute('data-help', here.getAttribute('data-help'));
       pill.querySelector('.menu-label').textContent = 'Resume ▸';
+      if (pill.getAttribute('href') === location.pathname) {
+        pill.setAttribute('aria-current', 'true');
+      }
     }
   }
 
