@@ -10,7 +10,7 @@ vvell:
   watch: 2   # Noon
 ---
 
-The rumor Norm Bolo wanted was the mine, and he knew better than to say so.
+The rumor Norm Bool wanted was the mine, and he knew better than to say so.
 
 He stood in front of Joan Jyll's desk in the heart of Step and watched her not
 mention it. The paper was right there — a report of workers rising at one of the

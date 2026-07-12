@@ -28,8 +28,12 @@ Goods travel up and down it; it is the Vvell's artery of trade.
 - **Step** — the great trade city atop the eastern cliff, beside the Tributary's waterfall.
 It serves as the lake's major port by way of the Guild-controlled sluice system, which
 carries boats between the lake below and the river above and regulates the water level
-of Step's canals. The city is threaded with canals and holds the great store rooms —
-giant boat docks joined to the river by wide canals.
+of Step's canals. The city is threaded with canals, served by boat taxis, and holds the
+great store rooms — one enormous hangar for the Guild's boats near the Tributary, joined
+to it by the canal system. The big Guild ships pull straight inside, where teams of
+warehouse workers off-load and reload them for the next mission; a 'fisch does all
+their own leg work. The canals district, the city's central stretch, is not its finest
+quarter but is well-connected and nothing to be ashamed of.
 - **The Unshifting Dunes** — Dunes so tall they are visible from ships sailing near
 the Western shore of the lake. The sands of the dunes never appear to move like other deserts
 know throughout the world and remain frozen like they were made of stone.
@@ -39,8 +43,11 @@ western rim, and some Guild members doubt any life exists beyond them.
 rock. Its only trade is its catch, sold through the Guild's distribution contracts;
 generations of Guild pressure have left the villagers wary of any 'fisch, and a Guild
 boat tying up can expect lies or at least the bent truth. As of July 2026 it has
-suffered a month-long Stillness and a near-zero haul; Norm Bolo has been sent to
-investigate. (Unnamed in sessions before 2026-07-09.)
+suffered a month-long Stillness and a near-zero haul; Norm Bool has been sent to
+investigate. Norm conjectures — unverified, he has never been there — that a village
+that has fished the same hard water for generations may hold more than knowledge
+passed between generations: fishing relics, or some local fishing alchemy, that might
+be bargained for. (Unnamed in sessions before 2026-07-09.)
 - **The Guild mines** — the Guild's mining operations upriver, chronically tense, their
 workers historically apt to try to leave. As of July 2026, rumored to be in uprising —
 and the rumor is being taken seriously.
@@ -75,9 +82,14 @@ judgement call. Custom holds that a 'fisch shouldn't go out of their way to spy 
 fisher ("kinder spirits, if only in name"), and their surest lever with distrustful
 locals is trading information for information. (The raw session of 2026-07-08 calls
 them guildwanders / 'wanders.)
-- **Norm Bolo (NB)** — the 'fisch whose reports form this archive. Still improving
-his sketching. As of July 2026: dispatched from Step, south, to the rock-cut fishing
-hamlet. (The raw session of 2026-07-08 uses his earlier working name, "Norbit"; raw
+- **Norm Bool (NB)** — the 'fisch whose reports form this archive. Still improving
+his sketching. Chronically anxious, above all about survival and destitution, despite
+never having brushed real hardship — fed every day, sheltered every night, aligned
+with one of the most powerful organizations in this part of the world, and unable to
+feel safe in any of it. Under enough pressure he will contemplate acts that shame him,
+even stealing from fishers. Gary Grun looked after him when he first joined the
+Guildfischers, and Norm has always sensed Gary knows more than he lets on. As of July
+2026: dispatched from Step, south, to the rock-cut fishing hamlet. (The raw session of 2026-07-08 uses his earlier working name, "Norbit"; raw
 freewrites are never edited.)
 - **Joan Jyll (JJ)** — a Guild member in Step; Norm's boss, who assigns his monthly
 missions and stamps his transit papers.
@@ -87,13 +99,18 @@ to handle a boat alone, and that he would sooner have died on the lake. The trut
 that the Guild terminated him: a streak of bad luck left him with a few too many bad
 calls, and his prized Guild ship was taken from him. His humor survived it. He visited
 Crag before he ever joined as a 'fisch, and his Guild days predate Guild alchemy. Lives
-in a stilt dwelling over the canal between the Tributary and the store rooms; Norm visits him
-to weigh how reliable a rumor is.
+in a stilt dwelling over the canal between the Tributary and the store rooms, in the
+canals district — Norm has never worked out how he affords it, and has never found a
+polite way to ask. Unfailingly calm, and kind to Norm since Norm's first days as a
+'fisch. Norm visits him to weigh how reliable a rumor is.
 - **John Karl (JK)** — warden of the Guild's store-house supplies in Step. A nice enough fellow
 until he sees a chance to turn someone into an underling or get leverage on them; a
 loan from Karl comes with a favor attached, and the favor may not be to your liking.
 Knew Gary in the old days. A former 'fisch, but it is unknown why he was reassigned to a shore post
-in Step.
+in Step. In Norm's estimation he is hungry to climb the Guild hierarchy and stalled by
+past missteps: the store-room mastership is generally understood as a post for those
+set aside from the ladder, not a rung on it. A store room's prestige rises with the
+quality of the goods it holds.
 - **Desert folk** — the people of the sparse settlements at the Vvell's western edge,
 visible from the rim of the Unshifting Dunes. Little else is recorded of them.
 
