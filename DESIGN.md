@@ -13,7 +13,7 @@ and `assets/` are Hugo-specific.
 
 - **The Vvell**: an immense, perfectly circular lake with no measured bottom. It dominates
   the known world. Everything orbits it. (All further canon lives in `WORLD.md`.)
-- Site structure: the site root is **Atelier**, a spare landing listing writing
+- Site structure: the site root is **Applied Yarns**, a spare landing listing writing
   projects; Vvell lives under `/vvell/`. Vvell's sections: **Dispatches** (a
   linear serial — Norm Bool's story, read front-to-back MSPA-style with in-world
   datelines, a big "==>" next link, and a localStorage Resume bookmark),

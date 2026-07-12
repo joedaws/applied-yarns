@@ -1,6 +1,6 @@
-baseURL = 'https://example.org/'
+baseURL = 'https://appliedyarns.com/'
 locale = 'en-us'
-title = 'Atelier'
+title = 'Applied Yarns'
 
 # No taxonomies or feeds in this archive.
 disableKinds = ['taxonomy', 'term', 'RSS']
@@ -11,4 +11,4 @@ disableKinds = ['taxonomy', 'term', 'RSS']
       unsafe = false
 
 [params]
-  description = "Atelier — a shelf of writing projects. Home of Vvell, a fiction archive of an unfathomable lake."
+  description = "Applied Yarns — a shelf of writing projects. Home of Vvell, a fiction archive of an unfathomable lake."
