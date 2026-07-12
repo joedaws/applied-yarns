@@ -2,8 +2,15 @@ baseURL = 'https://appliedyarns.com/'
 locale = 'en-us'
 title = 'Applied Yarns'
 
-# No taxonomies or feeds in this archive.
-disableKinds = ['taxonomy', 'term', 'RSS']
+# No taxonomies. RSS is enabled but scoped: only the dispatches section
+# opts into a feed (via `outputs` in its _index.md) so subscribers get
+# story updates, not every lore edit.
+disableKinds = ['taxonomy', 'term']
+
+[outputs]
+  home = ['html']
+  page = ['html']
+  section = ['html']
 
 [markup]
   [markup.goldmark]

@@ -2,6 +2,7 @@
 title: "Dispatches"
 summary: "Norm Bool's stories from the field — where the archive's record is actually made."
 menu_weight: 1
+outputs: ["html", "rss"]
 layout: story-landing
 cascade:
   - layout: dispatch
