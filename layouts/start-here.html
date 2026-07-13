@@ -8,12 +8,14 @@
 
 {{- with site.GetPage "/vvell/dispatches" }}
 {{- $ordered := partialCached "vvell/story-order.html" . .RelPermalink }}
+{{- if $ordered }}
 {{- with index $ordered 0 }}
 <a class="window story-next" href="{{ .RelPermalink }}"
    data-help="Start the story from the first dispatch.">
   <span class="story-next__arrow">==&gt;</span>
   <span class="story-next__date">Begin &mdash; {{ .Title }}</span>
 </a>
+{{- end }}
 {{- end }}
 {{- end }}
 
