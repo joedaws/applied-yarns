@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="deep" cx="50%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#101d33"/>
+      <stop offset="72%" stop-color="#070a14"/>
+    </radialGradient>
+    <radialGradient id="lamp" cx="12%" cy="0%" r="65%">
+      <stop offset="0%" stop-color="#f5a833" stop-opacity="0.10"/>
+      <stop offset="68%" stop-color="#f5a833" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sheet" x1="0" y1="0" x2="0.12" y2="1">
+      <stop offset="0" stop-color="#efe6cf"/>
+      <stop offset="0.55" stop-color="#e7dabb"/>
+      <stop offset="1" stop-color="#dbcba4"/>
+    </linearGradient>
+    <filter id="rough" x="-3%" y="-8%" width="106%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018 0.028" numOctaves="4" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#deep)"/>
+  <rect width="1200" height="630" fill="url(#lamp)"/>
+
+  <g fill="none" stroke="#8caac8" stroke-opacity="0.06" stroke-width="2">
+    <circle cx="600" cy="240" r="88"/>
+    <circle cx="600" cy="240" r="178"/>
+    <circle cx="600" cy="240" r="268"/>
+    <circle cx="600" cy="240" r="358"/>
+    <circle cx="600" cy="240" r="448"/>
+    <circle cx="600" cy="240" r="538"/>
+  </g>
+
+  <text x="600" y="112" text-anchor="middle" font-family="Alegreya" font-size="26"
+        letter-spacing="9" fill="#f1e9d6" fill-opacity="0.85">APPLIED YARNS</text>
+
+  <g transform="rotate(-0.6 600 325)">
+    <rect x="150" y="165" width="900" height="320" rx="6" fill="url(#sheet)" filter="url(#rough)"/>
+    <text x="600" y="318" text-anchor="middle" font-family="Cinzel" font-weight="600"
+          font-size="118" letter-spacing="10" fill="#9c5407">VVELL</text>
+    <text x="600" y="382" text-anchor="middle" font-family="Alegreya" font-style="italic"
+          font-size="34" fill="#2e2517">Field dispatches from the shore of an unfathomable lake.</text>
+    <text x="600" y="438" text-anchor="middle" font-family="Alegreya"
+          font-size="27" fill="#5f5138">A weekly fiction serial &#183; appliedyarns.com</text>
+  </g>
+</svg>
