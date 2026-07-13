@@ -18,6 +18,13 @@
           <span class="menu-label">Vvell</span>
         </a>
       </li>
+      <li>
+        <a href="{{ "/vvell/start-here/" | relLangURL }}"
+           data-help="New to the archive? The pitch, the format, and the first dispatch."
+           {{ if eq $page.RelPermalink ("/vvell/start-here/" | relLangURL) }}aria-current="page"{{ end }}>
+          <span class="menu-label">Start Here</span>
+        </a>
+      </li>
     </ul>
     {{- with $dispatches }}
     {{- $ordered := partialCached "vvell/story-order.html" . .RelPermalink }}
