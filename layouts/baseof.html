@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ if .IsHome }}{{ site.Title }}{{ else if eq . .FirstSection }}{{ .Title }} &middot; {{ site.Title }}{{ else }}{{ .Title }} &middot; {{ .FirstSection.Title }}{{ end }}</title>
   <meta name="description" content="{{ with .Params.summary }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+  {{ partial "seo.html" . }}
 
   <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
 

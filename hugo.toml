@@ -1,6 +1,7 @@
 baseURL = 'https://appliedyarns.com/'
 locale = 'en-us'
 title = 'Applied Yarns'
+enableRobotsTXT = true
 
 # No taxonomies. RSS is enabled but scoped: only the dispatches section
 # opts into a feed (via `outputs` in its _index.md) so subscribers get
@@ -19,3 +20,4 @@ disableKinds = ['taxonomy', 'term']
 
 [params]
   description = "Applied Yarns — a shelf of writing projects. Home of Vvell, a fiction archive of an unfathomable lake."
+  ogImage = "og-vvell.png"

@@ -1,0 +1,31 @@
+{{- /*
+  Canonical + Open Graph + Twitter-card meta, driven by each entry's
+  `summary` frontmatter, plus RSS discovery for the dispatches feed.
+  Title logic mirrors the <title> element in baseof.html.
+*/ -}}
+{{- $title := site.Title -}}
+{{- if not .IsHome -}}
+  {{- $title = printf "%s · %s" .Title (cond (eq . .FirstSection) site.Title .FirstSection.Title) -}}
+{{- end -}}
+{{- $desc := .Params.summary | default site.Params.description -}}
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{- with site.Params.ogImage }}
+<meta property="og:image" content="{{ . | absURL }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ . | absURL }}">
+{{- end }}
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+{{- if and .IsPage (not .Date.IsZero) }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02" }}">
+{{- end }}
+{{- with site.GetPage "/vvell/dispatches" }}{{ with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" title="Vvell — Dispatches" href="{{ .Permalink }}">
+{{- end }}{{ end }}
