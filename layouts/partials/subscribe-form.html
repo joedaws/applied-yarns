@@ -1,0 +1,22 @@
+{{- /*
+  Buttondown signup — a plain HTML post, no JS (STRATEGY.md: single email
+  field, double opt-in handled on Buttondown's side). Rendered at the end
+  of every dispatch, on the story landing page, and on start-here.
+*/ -}}
+{{- with site.Params.buttondown }}
+<aside class="window subscribe-window" aria-label="Subscribe by email">
+  <h2 class="subscribe-window__title">Dispatches by post</h2>
+  <p class="subscribe-window__note">One letter a week, when the new dispatch is filed. Nothing else.</p>
+  <form class="subscribe-window__form" method="post"
+        action="https://buttondown.com/api/emails/embed-subscribe/{{ . }}">
+    <label class="visually-hidden" for="bd-email">Your email address</label>
+    <input type="email" name="email" id="bd-email" required
+           placeholder="you@example.com" autocomplete="email">
+    <input type="hidden" name="embed" value="1">
+    <button type="submit" data-help="Get each new dispatch by email. Free; leave whenever.">Subscribe</button>
+  </form>
+  <p class="subscribe-window__alt">Prefer a feed?
+    <a href="{{ "/vvell/dispatches/index.xml" | relURL }}" data-help="The dispatches as an RSS feed, for your own reader.">RSS</a>
+  </p>
+</aside>
+{{- end }}

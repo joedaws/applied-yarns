@@ -21,3 +21,4 @@ disableKinds = ['taxonomy', 'term']
 [params]
   description = "Applied Yarns — a shelf of writing projects. Home of Vvell, a fiction archive of an unfathomable lake."
   ogImage = "og-vvell.png"
+  buttondown = "appliedyarns"   # Buttondown username for the embed-subscribe endpoint
