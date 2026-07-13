@@ -14,6 +14,21 @@ hugo server        # live-reloading dev server at http://localhost:1313
 hugo               # production build into public/
 ```
 
+## One-time account setup (Phase 0)
+
+The site is wired to two external services by name; create the accounts to match
+(or change the param in `hugo.toml`):
+
+- **Buttondown**: register username `appliedyarns` (form posts to
+  `buttondown.com/api/emails/embed-subscribe/appliedyarns`). Turn **double
+  opt-in on**. At $0, send the weekly email manually from the new dispatch's
+  summary + link (~2 min); the RSS add-on can automate it later.
+- **GoatCounter**: create site code `appliedyarns`
+  (`appliedyarns.goatcounter.com`). The script is only emitted in production
+  builds.
+
+The dispatches feed lives at `/vvell/dispatches/index.xml`.
+
 ## Writing for Vvell
 
 All content is plain Markdown with minimal frontmatter under `content/`, in five

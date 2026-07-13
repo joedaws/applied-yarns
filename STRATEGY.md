@@ -58,14 +58,16 @@ marketing. Optional, not foundational.
 
 ### Plumbing (one-time setup)
 
-1. Re-enable RSS in `hugo.toml` (currently `disableKinds` includes `RSS`) and set the
-   real `baseURL` (currently `example.org`).
-2. Scope a feed to dispatches so subscribers get story updates, not every lore edit.
+1. ~~Re-enable RSS / set the real baseURL~~ — **done** (July 2026): baseURL is
+   `https://appliedyarns.com/`, and the feed is live and scoped to dispatches at
+   `/vvell/dispatches/index.xml`.
+2. ~~Scope a feed to dispatches~~ — **done**, same change.
 3. Connect RSS-to-email so each new dispatch triggers (or drafts) a weekly send.
-4. Embed the signup form in two places:
-   - the **story landing page** ("get dispatches by email"), and
-   - the **end of every dispatch**, right where a finished reader decides what's next.
-5. Double opt-in on; keep the form to a single email field.
+   *(Site side done — pending the Buttondown account, below.)*
+4. ~~Embed the signup form~~ — **done**: end of every dispatch, the story
+   landing page, and `/vvell/start-here/`.
+5. Double opt-in on; keep the form to a single email field. *(Form is a single
+   email field; double opt-in is a Buttondown account setting.)*
 
 ### What subscribers receive
 

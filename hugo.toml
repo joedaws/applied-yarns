@@ -22,3 +22,4 @@ disableKinds = ['taxonomy', 'term']
   description = "Applied Yarns — a shelf of writing projects. Home of Vvell, a fiction archive of an unfathomable lake."
   ogImage = "og-vvell.png"
   buttondown = "appliedyarns"   # Buttondown username for the embed-subscribe endpoint
+  goatcounter = "appliedyarns"   # GoatCounter site code; empty string disables analytics
