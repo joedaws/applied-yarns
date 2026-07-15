@@ -867,6 +867,24 @@ button:focus-visible,
   border-bottom: 1px solid var(--rule);
 }
 
+/* Landing buttons: roomier than the vvell roster rows, and the description
+   (entry-row__meta = the section summary) is allowed to wrap to a full
+   sentence instead of nowrap-ellipsis. Scoped to the landing sheet only. */
+.atelier-window .entry-row__link {
+  padding-block: .8rem;
+}
+.atelier-window .entry-row__title {
+  font-size: 1.15rem;
+  white-space: normal;
+}
+.atelier-window .entry-row__meta {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  font-size: .9rem;
+  line-height: 1.35;
+}
+
 /* ---- Story next link (the MSPA "==>") -------------------------------------- */
 .story-next {
   display: block;
