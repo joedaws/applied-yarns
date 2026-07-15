@@ -44,7 +44,12 @@
 {{ with $nextPage }}
 <a class="window story-next" href="{{ .RelPermalink }}"
    data-help="{{ with .Params.summary }}{{ . }}{{ else }}{{ .Title }}{{ end }}">
-  <span class="story-next__arrow">==&gt;</span>
+  <span class="story-next__arrow" aria-hidden="true">
+    <svg viewBox="0 0 24 24" class="story-next__glyph" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 5 L19 18 H5 Z"/>
+      <path d="M5 21 H19"/>
+    </svg>
+  </span>
   <span class="story-next__date">{{ partial "vvell/dateline.html" . }}</span>
 </a>
 {{ else }}

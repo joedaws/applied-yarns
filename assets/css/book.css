@@ -85,3 +85,12 @@
   .book { display: none !important; }
   .prose-window--book .prose-body[hidden] { display: block !important; }
 }
+
+.story-next__glyph {
+  width: 1.4rem; height: 1.4rem; stroke: #2e2517; vertical-align: -.2em;
+}
+.story-next__glyph path:last-child { stroke: #9c5407; }
+@media (prefers-color-scheme: dark) {
+  .story-next__glyph { stroke: #f1e9d6; }
+  .story-next__glyph path:last-child { stroke: #f5a833; }
+}
