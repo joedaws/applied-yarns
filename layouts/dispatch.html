@@ -7,7 +7,7 @@
 {{- if gt $idx 0 }}{{ $prevPage = index $ordered (sub $idx 1) }}{{ end -}}
 {{- $nextPage := false -}}
 {{- if and (ge $idx 0) (lt (add $idx 1) (len $ordered)) }}{{ $nextPage = index $ordered (add $idx 1) }}{{ end -}}
-<article class="window window--deep prose-window" data-book>
+<article class="window window--deep prose-window" data-book{{ with $nextPage }} data-next-url="{{ .RelPermalink }}" data-next-title="{{ .Title }}"{{ end }}>
   <h1 class="page-title">{{ .Title }}</h1>
   <p class="prose-meta">
     {{- with .CurrentSection -}}
@@ -39,23 +39,6 @@
     {{- end }}
   </ul>
 </aside>
-{{ end }}
-
-{{ with $nextPage }}
-<a class="window story-next" href="{{ .RelPermalink }}"
-   data-help="{{ with .Params.summary }}{{ . }}{{ else }}{{ .Title }}{{ end }}">
-  <span class="story-next__arrow" aria-hidden="true">
-    <svg viewBox="0 0 24 24" class="story-next__glyph" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 5 L19 18 H5 Z"/>
-      <path d="M5 21 H19"/>
-    </svg>
-  </span>
-  <span class="story-next__date">{{ partial "vvell/dateline.html" . }}</span>
-</a>
-{{ else }}
-<p class="window story-next story-next--end">
-  <span class="story-next__date">to be continued &mdash;</span>
-</p>
 {{ end }}
 
 {{ partial "subscribe-form.html" . }}

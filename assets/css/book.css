@@ -75,22 +75,36 @@
   .leaf--turn-next, .leaf--turn-prev { animation: none; }
 }
 
-.book__unfold {
-  background: none; border: 1px solid var(--edge, #c9b487); border-radius: 3px;
-  padding: .2rem .6rem; cursor: pointer;
-  font-family: var(--font-display, serif); letter-spacing: .1em; color: var(--ink-soft, #6b5a3f);
-}
-
 @media print {
   .book { display: none !important; }
   .prose-window--book .prose-body[hidden] { display: block !important; }
 }
 
-.story-next__glyph {
+/* Next-dispatch affordance on the book's final leaf. */
+.book__next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  margin-top: .9rem;
+  text-decoration: none;
+  font-family: var(--font-ui, sans-serif);
+  color: var(--ember, #9c5407);
+}
+.book__next:hover, .book__next:focus-visible { color: var(--ember-hot, #c2410c); }
+.book__next-label { font-size: 1.05rem; }
+
+.book__end {
+  margin-top: .9rem; text-align: center;
+  font-style: italic; color: var(--ink-soft, #6b5a3f);
+}
+
+/* Alchemical glyph in the favicon's hand (elements under a bar). */
+.alchemy-glyph {
   width: 1.4rem; height: 1.4rem; stroke: #2e2517; vertical-align: -.2em;
 }
-.story-next__glyph path:last-child { stroke: #9c5407; }
+.alchemy-glyph path:last-child { stroke: #9c5407; }
 @media (prefers-color-scheme: dark) {
-  .story-next__glyph { stroke: #f1e9d6; }
-  .story-next__glyph path:last-child { stroke: #f5a833; }
+  .alchemy-glyph { stroke: #f1e9d6; }
+  .alchemy-glyph path:last-child { stroke: #f5a833; }
 }

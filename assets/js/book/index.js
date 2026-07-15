@@ -113,10 +113,33 @@ import { paginate, packWords } from './paginate.js';
       '<span class="book__counter" aria-live="polite"></span>' +
       '<button type="button" class="book__turn book__turn--next" aria-label="Next page">' +
         '<svg class="book__quill" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 L17 12 L9 20"/><path d="M5 12 H17"/></svg>' +
-      '</button>' +
-      '<button type="button" class="book__unfold" aria-label="Read as one continuous page">unfold</button>';
+      '</button>';
     book.appendChild(controls);
     state.controls = controls;
+
+    // Next-dispatch affordance, shown only on the final leaf. Dispatches carry
+    // data-next-* on the article when a following dispatch exists in story
+    // order; other prose pages don't, so they get the "to be continued" end.
+    const nextUrl = win.dataset.nextUrl;
+    if (nextUrl) {
+      const next = document.createElement('a');
+      next.className = 'book__next';
+      next.href = nextUrl;
+      next.hidden = true;
+      next.innerHTML =
+        '<span class="book__next-label"></span>' +
+        '<svg class="alchemy-glyph" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5 L19 18 H5 Z"/><path d="M5 21 H19"/></svg>';
+      next.querySelector('.book__next-label').textContent = 'Next dispatch: ' + (win.dataset.nextTitle || '');
+      book.appendChild(next);
+      state.next = next;
+    } else {
+      const end = document.createElement('p');
+      end.className = 'book__end';
+      end.hidden = true;
+      end.textContent = 'to be continued —';
+      book.appendChild(end);
+      state.end = end;
+    }
 
     body.hidden = true;
     win.classList.add('prose-window--book');
@@ -128,7 +151,7 @@ import { paginate, packWords } from './paginate.js';
   function teardown() {
     if (state.controls && state.controls.parentNode) state.controls.parentNode.removeChild(state.controls);
     if (state.book && state.book.parentNode) state.book.parentNode.removeChild(state.book);
-    win.classList.remove('prose-window--book', 'prose-window--unfolded');
+    win.classList.remove('prose-window--book');
     body.hidden = false;
     state = { leaves: [], current: 0 };
   }
@@ -149,26 +172,14 @@ import { paginate, packWords } from './paginate.js';
     resizeTimer = setTimeout(rebuild, 200);
   });
 
-  function unfold() {
-    body.hidden = false;
-    win.insertBefore(state.controls, state.book);  // keep controls visible outside the hidden book
-    state.book.hidden = true;
-    win.classList.add('prose-window--unfolded');
-    state.controls.querySelector('.book__unfold').textContent = 'fold';
-  }
-  function refold() {
-    body.hidden = true;
-    state.book.hidden = false;
-    state.book.appendChild(state.controls);
-    win.classList.remove('prose-window--unfolded');
-    state.controls.querySelector('.book__unfold').textContent = 'unfold';
-  }
-
   function updateChrome() {
     const n = state.leaves.length;
+    const last = state.current === n - 1;
     state.controls.querySelector('.book__counter').textContent = (state.current + 1) + ' / ' + n;
     state.controls.querySelector('.book__turn--prev').disabled = state.current === 0;
-    state.controls.querySelector('.book__turn--next').disabled = state.current === n - 1;
+    state.controls.querySelector('.book__turn--next').disabled = last;
+    if (state.next) state.next.hidden = !last;
+    if (state.end) state.end.hidden = !last;
   }
 
   function goTo(i) {
@@ -211,9 +222,6 @@ import { paginate, packWords } from './paginate.js';
   function wireControls() {
     state.controls.querySelector('.book__turn--prev').addEventListener('click', () => turn(-1));
     state.controls.querySelector('.book__turn--next').addEventListener('click', () => turn(1));
-    state.controls.querySelector('.book__unfold').addEventListener('click', () => {
-      if (win.classList.contains('prose-window--unfolded')) refold(); else unfold();
-    });
 
     let x0 = null;
     state.book.addEventListener('touchstart', (e) => { x0 = e.changedTouches[0].clientX; }, { passive: true });
@@ -229,7 +237,7 @@ import { paginate, packWords } from './paginate.js';
   document.addEventListener('keydown', (e) => {
     var t = e.target;
     if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
-    if (!state.controls || win.classList.contains('prose-window--unfolded')) return;
+    if (!state.controls) return;
     if (e.key === 'ArrowRight') turn(1);
     else if (e.key === 'ArrowLeft') turn(-1);
     else if (e.key === 'Home') goTo(0);
