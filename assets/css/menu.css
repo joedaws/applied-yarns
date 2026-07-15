@@ -838,6 +838,8 @@ button:focus-visible,
   z-index: -1;
   pointer-events: none;
   opacity: .15;
+  /* Stroke %23a8b0c8 is --haze inlined (custom props can't reach inside a
+     data-URI); keep it in sync with --haze if that value is ever retuned. */
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='none' stroke='%23a8b0c8' stroke-width='1.5'%3E%3Cpolygon points='40,26 26,54 54,54'/%3E%3Cpolygon points='106,106 134,106 120,134'/%3E%3C/g%3E%3C/svg%3E");
   background-size: 160px 160px;
   animation: drift-triangles 20s linear infinite;
