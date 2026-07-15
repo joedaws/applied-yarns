@@ -74,3 +74,14 @@
 @media (prefers-reduced-motion: reduce) {
   .leaf--turn-next, .leaf--turn-prev { animation: none; }
 }
+
+.book__unfold {
+  background: none; border: 1px solid var(--edge, #c9b487); border-radius: 3px;
+  padding: .2rem .6rem; cursor: pointer;
+  font-family: var(--font-display, serif); letter-spacing: .1em; color: var(--ink-soft, #6b5a3f);
+}
+
+@media print {
+  .book { display: none !important; }
+  .prose-window--book .prose-body[hidden] { display: block !important; }
+}

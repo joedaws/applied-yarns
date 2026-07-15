@@ -113,7 +113,8 @@ import { paginate, packWords } from './paginate.js';
       '<span class="book__counter" aria-live="polite"></span>' +
       '<button type="button" class="book__turn book__turn--next" aria-label="Next page">' +
         '<svg class="book__quill" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 L17 12 L9 20"/><path d="M5 12 H17"/></svg>' +
-      '</button>';
+      '</button>' +
+      '<button type="button" class="book__unfold" aria-label="Read as one continuous page">unfold</button>';
     book.appendChild(controls);
     state.controls = controls;
 
@@ -122,6 +123,44 @@ import { paginate, packWords } from './paginate.js';
     body.parentNode.insertBefore(book, body.nextSibling);
     state.book = book;
     state.current = 0;
+  }
+
+  function teardown() {
+    if (state.book && state.book.parentNode) state.book.parentNode.removeChild(state.book);
+    win.classList.remove('prose-window--book', 'prose-window--unfolded');
+    body.hidden = false;
+    state = { leaves: [], current: 0 };
+  }
+
+  function rebuild() {
+    const ratio = state.leaves.length ? state.current / state.leaves.length : 0;
+    teardown();
+    if (!isEligible()) return;          // widened viewport may now fit one leaf
+    buildBook();
+    wireControls();
+    updateChrome();
+    goTo(Math.round(ratio * state.leaves.length));
+  }
+
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(rebuild, 200);
+  });
+
+  function unfold() {
+    body.hidden = false;
+    win.insertBefore(state.controls, state.book);  // keep controls visible outside the hidden book
+    state.book.hidden = true;
+    win.classList.add('prose-window--unfolded');
+    state.controls.querySelector('.book__unfold').textContent = 'fold';
+  }
+  function refold() {
+    body.hidden = true;
+    state.book.hidden = false;
+    state.book.appendChild(state.controls);
+    win.classList.remove('prose-window--unfolded');
+    state.controls.querySelector('.book__unfold').textContent = 'unfold';
   }
 
   function updateChrome() {
@@ -171,6 +210,9 @@ import { paginate, packWords } from './paginate.js';
   function wireControls() {
     state.controls.querySelector('.book__turn--prev').addEventListener('click', () => turn(-1));
     state.controls.querySelector('.book__turn--next').addEventListener('click', () => turn(1));
+    state.controls.querySelector('.book__unfold').addEventListener('click', () => {
+      if (win.classList.contains('prose-window--unfolded')) refold(); else unfold();
+    });
 
     let x0 = null;
     state.book.addEventListener('touchstart', (e) => { x0 = e.changedTouches[0].clientX; }, { passive: true });
