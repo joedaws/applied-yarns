@@ -22,6 +22,9 @@ export function paginate(blocks, opts) {
       place(block);
     } else {
       const parts = split(block, fits);
+      // Each part is assumed to already fit `limit` on its own — the caller
+      // guarantees this (a single text token can't exceed leaf height), so an
+      // unsplittable over-limit part is unreachable for prose.
       for (const part of parts) place(part);
     }
   }

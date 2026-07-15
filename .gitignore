@@ -5,3 +5,7 @@
 
 # Node/npm
 node_modules/
+
+# Editor tooling / local toolchain (generated, not committed)
+assets/jsconfig.json
+mise.toml

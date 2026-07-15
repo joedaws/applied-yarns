@@ -44,7 +44,7 @@ import { paginate, packWords } from './paginate.js';
   }
 
   // Break an over-tall block into same-tag nodes whose words each fit.
-  function splitBlock(measurer, block, fits) {
+  function splitBlock(block, fits) {
     const tokens = block.textContent.split(/(\s+)/).filter((t) => t.length);
     const chunks = packWords(tokens, (toks) => {
       const probe = block.cloneNode(false);
@@ -66,7 +66,7 @@ import { paginate, packWords } from './paginate.js';
     const groups = paginate(blocks, {
       measure: (items) => measurer.height(items),
       limit: hLeaf,
-      split: (block, fits) => splitBlock(measurer, block, fits)
+      split: (block, fits) => splitBlock(block, fits)
     });
     measurer.destroy();
 
@@ -227,6 +227,8 @@ import { paginate, packWords } from './paginate.js';
 
   // Global keyboard: bound once, guarded by whether we're in book mode.
   document.addEventListener('keydown', (e) => {
+    var t = e.target;
+    if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return;
     if (!state.controls || win.classList.contains('prose-window--unfolded')) return;
     if (e.key === 'ArrowRight') turn(1);
     else if (e.key === 'ArrowLeft') turn(-1);
