@@ -177,7 +177,11 @@ import { paginate, packWords } from './paginate.js';
     const last = state.current === n - 1;
     state.controls.querySelector('.book__counter').textContent = (state.current + 1) + ' / ' + n;
     state.controls.querySelector('.book__turn--prev').disabled = state.current === 0;
-    state.controls.querySelector('.book__turn--next').disabled = last;
+    // On the final leaf the next-page quill has nowhere to go — hide it so the
+    // next-dispatch affordance is the only forward cue.
+    const nextBtn = state.controls.querySelector('.book__turn--next');
+    nextBtn.disabled = last;
+    nextBtn.hidden = last;
     if (state.next) state.next.hidden = !last;
     if (state.end) state.end.hidden = !last;
   }
