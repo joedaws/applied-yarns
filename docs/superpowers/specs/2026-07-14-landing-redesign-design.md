@@ -28,7 +28,7 @@ sections become more rows automatically.
 - **Scope:** the site-root landing only. Keep the `Applied Yarns` Cinzel title
   above the paper menu. The `/vvell/` interior pages are untouched.
 - **Copy:** leave the existing section summaries as the button descriptions
-  (`vvell` → "A fiction archive for the world of an unfathomable lake.").
+  (`vvell` → "Alternate World Alchemical Fishing Action").
   Editable later in `content/vvell/_index.md`. Keep the intro note line
   ("A shelf of writing projects.") inside the paper sheet.
 

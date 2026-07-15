@@ -60,7 +60,7 @@ Replace the frontmatter block (keep the body text unchanged):
 ```yaml
 ---
 title: "Vvell"
-summary: "A fiction archive for the world of an unfathomable lake."
+summary: "Alternate World Alchemical Fishing Action."
 layout: vvell-home
 ---
 ```

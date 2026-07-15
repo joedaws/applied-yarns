@@ -184,7 +184,7 @@ Expected: build completes with no errors.
 
 Run: `grep -o 'entry-row__title[^<]*</span><span class="entry-row__meta">[^<]*' public/index.html`
 Expected: output contains the `vvell` title followed by the summary text
-("A fiction archive for the world of an unfathomable lake."), confirming both
+("Alternate World Alchemical Fishing Action"), confirming both
 title and description are present in the button. (If the grep's exact tag order
 does not match Hugo's minified output, fall back to
 `grep -o 'entry-row__meta[^<]*<[^>]*>[^<]*' public/index.html` and confirm the
