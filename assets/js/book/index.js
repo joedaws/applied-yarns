@@ -126,6 +126,7 @@ import { paginate, packWords } from './paginate.js';
   }
 
   function teardown() {
+    if (state.controls && state.controls.parentNode) state.controls.parentNode.removeChild(state.controls);
     if (state.book && state.book.parentNode) state.book.parentNode.removeChild(state.book);
     win.classList.remove('prose-window--book', 'prose-window--unfolded');
     body.hidden = false;
