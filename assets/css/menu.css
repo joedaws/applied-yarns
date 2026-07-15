@@ -672,18 +672,27 @@ button:focus-visible,
   color: var(--ember-hot);
 }
 
-.prose-body {
+/* Book-mode moves each block out of .prose-body into .leaf__face, so the prose
+   typography is shared with .leaf__face to keep leaves identical to the scroll
+   view (and consistent with the offscreen measurer, which also uses .leaf__face). */
+.prose-body,
+.leaf__face {
   font-family: var(--font-prose);
   font-size: 1.05rem;
   line-height: 1.7;
-  max-width: 68ch;
   color: var(--ink-strong);
 }
 
-.prose-body p { margin: 0 0 1.1em; }
-.prose-body p:last-child { margin-bottom: 0; }
-.prose-body em, .prose-body i { font-style: italic; }
-.prose-body strong, .prose-body b { color: var(--ember); }
+.prose-body { max-width: 68ch; }
+
+.prose-body p,
+.leaf__face p { margin: 0 0 1.1em; }
+.prose-body p:last-child,
+.leaf__face p:last-child { margin-bottom: 0; }
+.prose-body em, .prose-body i,
+.leaf__face em, .leaf__face i { font-style: italic; }
+.prose-body strong, .prose-body b,
+.leaf__face strong, .leaf__face b { color: var(--ember); }
 
 /* ---- Footer nav (prev / up / next) ---------------------------------------- */
 
@@ -885,37 +894,6 @@ button:focus-visible,
   text-overflow: clip;
   font-size: .9rem;
   line-height: 1.35;
-}
-
-/* ---- Story next link (the MSPA "==>") -------------------------------------- */
-.story-next {
-  display: block;
-  padding: 1rem 1.25rem 1.1rem;
-  text-align: center;
-  text-decoration: none;
-  font-family: var(--font-ui);
-  rotate: .2deg;
-}
-.story-next__arrow {
-  display: block;
-  font-weight: 700;
-  font-size: 1.6rem;
-  letter-spacing: .2em;
-  color: var(--ember);
-}
-.story-next:hover .story-next__arrow,
-.story-next:focus-visible .story-next__arrow {
-  color: var(--ember-hot);
-}
-.story-next__date {
-  display: block;
-  margin-top: .25rem;
-  color: var(--ink-soft);
-  font-size: .95rem;
-}
-.story-next--end .story-next__date {
-  font-size: 1.05rem;
-  font-style: italic;
 }
 
 /* ---- Story landing (Begin / Resume / grouped contents) --------------------- */
