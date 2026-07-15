@@ -820,7 +820,32 @@ button:focus-visible,
 /* ---- Atelier landing (site root, outside the Vvell chrome) ----------------- */
 .atelier-col {
   width: min(34rem, calc(100% - 2.5rem));
-  margin: 16vh auto 4rem;
+  margin-inline: auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 4rem;
+}
+
+/* Drifting tessellation behind the landing menu: hollow, spaced, alternating
+   up/down triangles in dim steel. Fixed and inset by one tile so the diagonal
+   translate loop never exposes an edge. Sits above .bg-rings (later in the DOM,
+   same negative z-index) and below the normal-flow .atelier-col content. */
+.bg-triangles {
+  position: fixed;
+  inset: -180px;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .15;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='none' stroke='%23a8b0c8' stroke-width='1.5'%3E%3Cpolygon points='40,26 26,54 54,54'/%3E%3Cpolygon points='106,106 134,106 120,134'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  animation: drift-triangles 20s linear infinite;
+}
+
+@keyframes drift-triangles {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(160px, 160px); }
 }
 .atelier-title {
   font-family: var(--font-display);
