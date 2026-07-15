@@ -86,8 +86,8 @@ The existing `.bg-rings` stays as the dark-water gradient base.
 
 ### 3. Title
 
-Unchanged: `.atelier-title` "Applied Yarns" in Cinzel, on the water, above the
-sheet (keeps its existing drop shadow).
+Unchanged: `.atelier-title` "Applied Yarns" in Cinzel, above the sheet (keeps
+its existing drop shadow).
 
 ### 4. Paper menu + buttons
 
