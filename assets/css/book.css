@@ -25,3 +25,28 @@
   background: var(--paper-lo, #e9debf);
   border-radius: 3px;
 }
+
+.book__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: .75rem;
+}
+.book__turn {
+  background: none; border: none; cursor: pointer;
+  padding: .35rem; color: var(--lamp, #9c5407); line-height: 0;
+}
+.book__turn[disabled] { opacity: .3; cursor: default; }
+.book__quill { width: 1.6rem; height: 1.6rem; stroke: currentColor; }
+.book__turn:not([disabled]):hover .book__quill {
+  animation: quill-bob .6s ease-in-out infinite alternate; /* see menu.css */
+}
+.book__counter {
+  font-family: var(--font-display, serif);
+  letter-spacing: .15em; color: var(--ink-soft, #6b5a3f);
+  min-width: 4ch; text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .book__turn:hover .book__quill { animation: none; }
+}
