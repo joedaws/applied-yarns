@@ -9,6 +9,7 @@ import { paginate, packWords } from './paginate.js';
   if (!win) return;
   const body = win.querySelector('.prose-body');
   if (!body) return;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Height one leaf gets: viewport minus room for chrome + controls, clamped
   // to a comfortable maximum measure. Tuned in-browser.
@@ -132,11 +133,37 @@ import { paginate, packWords } from './paginate.js';
 
   function goTo(i) {
     i = Math.max(0, Math.min(state.leaves.length - 1, i));
-    if (i === state.current) return;
-    state.leaves[state.current].classList.remove('leaf--current');
-    state.current = i;
-    state.leaves[i].classList.add('leaf--current');
-    updateChrome();
+    if (i === state.current || state.animating) return;
+
+    const from = state.leaves[state.current];
+    const to = state.leaves[i];
+    const forward = i > state.current;
+
+    if (reduceMotion) {
+      from.classList.remove('leaf--current');
+      to.classList.add('leaf--current');
+      state.current = i;
+      updateChrome();
+      return;
+    }
+
+    state.animating = true;
+    to.classList.add('leaf--current');   // reveal destination beneath
+    to.style.zIndex = '1';
+
+    const mover = forward ? from : to;   // next: current curls away; prev: dest curls in
+    mover.classList.add('leaf--turning', forward ? 'leaf--turn-next' : 'leaf--turn-prev');
+
+    mover.addEventListener('animationend', function done() {
+      mover.removeEventListener('animationend', done);
+      mover.classList.remove('leaf--turning', 'leaf--turn-next', 'leaf--turn-prev');
+      from.classList.remove('leaf--current');
+      to.classList.add('leaf--current');
+      to.style.zIndex = '';
+      state.current = i;
+      state.animating = false;
+      updateChrome();
+    });
   }
 
   const turn = (dir) => goTo(state.current + dir);

@@ -50,3 +50,27 @@
 @media (prefers-reduced-motion: reduce) {
   .book__turn:hover .book__quill { animation: none; }
 }
+
+.book__stack { perspective: 1800px; }
+
+.leaf {
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  will-change: transform;      /* cache the (static) deckle raster; only transform it */
+  backface-visibility: hidden;
+}
+
+.leaf--turning {
+  z-index: 5;
+  filter: none !important;     /* drop the live SVG deckle mid-turn */
+  box-shadow: 0 10px 24px rgba(0,0,0,.4);
+}
+.leaf--turn-next { animation: leaf-curl-next .52s ease-in forwards; }
+.leaf--turn-prev { animation: leaf-curl-prev .52s ease-out forwards; }
+
+@keyframes leaf-curl-next { from { transform: rotateY(0); }        to { transform: rotateY(-172deg); } }
+@keyframes leaf-curl-prev { from { transform: rotateY(-172deg); } to { transform: rotateY(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf--turn-next, .leaf--turn-prev { animation: none; }
+}
