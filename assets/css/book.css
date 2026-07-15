@@ -1,5 +1,27 @@
 /* Vvell book-mode reading. Progressive enhancement over .prose-window; with
    no JS none of this applies and the sheet scrolls as normal. */
 
-/* TEMPORARY (Task 2 only): prove eligibility detection. Removed in Task 3. */
-.prose-window--eligible { outline: 3px dashed #9c5407; }
+.prose-window--book .prose-body[hidden] { display: none; }
+
+.book { position: relative; }
+.book__stack { position: relative; } /* height set inline by JS */
+
+.leaf {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.leaf--current { opacity: 1; pointer-events: auto; }
+.leaf__face > :first-child { margin-top: 0; }
+
+/* paper back of a leaf, only seen mid-flip (Task 5) */
+.leaf__back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+  background: var(--paper-lo, #e9debf);
+  border-radius: 3px;
+}
