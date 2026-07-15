@@ -16,6 +16,11 @@
     {{ $css := . | minify | fingerprint }}
     <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
   {{ end }}
+
+  {{ with resources.Get "css/book.css" }}
+    {{ $css := . | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  {{ end }}
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to the record</a>
@@ -69,6 +74,12 @@
 
   {{ with resources.Get "js/menu.js" }}
     {{ $js := . | minify | fingerprint }}
+    <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+  {{ end }}
+
+  {{ with resources.Get "js/book/index.js" }}
+    {{ $opts := dict "minify" true "target" "es2017" }}
+    {{ $js := . | js.Build $opts | fingerprint }}
     <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
   {{ end }}
 

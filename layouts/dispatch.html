@@ -7,7 +7,7 @@
 {{- if gt $idx 0 }}{{ $prevPage = index $ordered (sub $idx 1) }}{{ end -}}
 {{- $nextPage := false -}}
 {{- if and (ge $idx 0) (lt (add $idx 1) (len $ordered)) }}{{ $nextPage = index $ordered (add $idx 1) }}{{ end -}}
-<article class="window window--deep prose-window">
+<article class="window window--deep prose-window" data-book>
   <h1 class="page-title">{{ .Title }}</h1>
   <p class="prose-meta">
     {{- with .CurrentSection -}}

@@ -1,0 +1,5 @@
+/* Vvell book-mode reading. Progressive enhancement over .prose-window; with
+   no JS none of this applies and the sheet scrolls as normal. */
+
+/* TEMPORARY (Task 2 only): prove eligibility detection. Removed in Task 3. */
+.prose-window--eligible { outline: 3px dashed #9c5407; }
