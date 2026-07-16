@@ -19,6 +19,9 @@ with waves more appropriate for an ocean rather than a lake. Despite the chaos
 many fish have adapted to a Commotion and although dangerous it is a time fishers
 can bring in giant hauls of fish. Most common on the Eastern side of the lake.
 Affects large portions but usually not the entirely lake during any given event.
+After one passes, fish rise toward the surface and whole villages put out for the
+haul — the mirror of a Stillness, after which fish stay scarce. A Commotion may
+last only a few watches.
 
 ## Geography
 
@@ -48,6 +51,12 @@ investigate. Norm conjectures — unverified, he has never been there — that a
 that has fished the same hard water for generations may hold more than knowledge
 passed between generations: fishing relics, or some local fishing alchemy, that might
 be bargained for. (Unnamed in sessions before 2026-07-09.)
+- **The northern town (as yet unnamed)** — a lakeside town a few days' sail north of
+Step, holding a Guild store room. In Sa of this year a raiding party down out of the
+eastern mountains stole an artifact from it; Norm Bool verified the theft in person,
+though his alderman-sealed testimony was lost to a Commotion on the sail home. (The
+raw session of 2026-07-15 says "mountains in the west" — corrected to east by the
+author.)
 - **The Guild mines** — the Guild's mining operations upriver, chronically tense, their
 workers historically apt to try to leave. As of July 2026, rumored to be in uprising —
 and the rumor is being taken seriously.
@@ -80,7 +89,8 @@ the sluice system on stamped Guild credentials. "'fisch" serves as both singular
 plural. The craft at its core is telling truth from fiction — in the end, often a
 judgement call. Custom holds that a 'fisch shouldn't go out of their way to spy on a
 fisher ("kinder spirits, if only in name"), and their surest lever with distrustful
-locals is trading information for information. (The raw session of 2026-07-08 calls
+locals is trading information for information. Failures are logged in a Guild
+ledger, and every 'fisch knows it. (The raw session of 2026-07-08 calls
 them guildwanders / 'wanders.)
 - **Norm Bool (NB)** — the 'fisch whose reports form this archive. Still improving
 his sketching. Chronically anxious, above all about survival and destitution, despite
@@ -88,7 +98,9 @@ never having brushed real hardship — fed every day, sheltered every night, ali
 with one of the most powerful organizations in this part of the world, and unable to
 feel safe in any of it. Under enough pressure he will contemplate acts that shame him,
 even stealing from fishers. Gary Grun looked after him when he first joined the
-Guildfischers, and Norm has always sensed Gary knows more than he lets on. As of July
+Guildfischers, and Norm has always sensed Gary knows more than he lets on. No savant
+with a rod, but he has small honest tricks of bait presentation that usually land a
+fish, and trolls a line to calm his mind on long sails. As of July
 2026: dispatched from Step, south, to the rock-cut fishing hamlet. (The raw session of 2026-07-08 uses his earlier working name, "Norbit"; raw
 freewrites are never edited.)
 - **Joan Jyll (JJ)** — a Guild member in Step; Norm's boss, who assigns his monthly
@@ -128,6 +140,9 @@ from every municipality around the lake and their transport up the Tributary to 
 beyond the mountains, and it controls the great sluice system. It runs mines upriver,
 holds distribution contracts with the lake's fishing villages, and maintains an
 extensive information network — the 'fisch — to protect all of it.
+- **Validation** — field testimony is validated with the seals of village aldermen;
+an unsealed verbal report carries far less weight, for the Guild rarely acts on
+hearsay. Trust and validation rank above nearly everything in Guild dealings.
 - **The anti-power factions** — assorted groupings opposed to centralized control of
 transport and to the Guild's accumulation of wealth. Their existence is the Guild's
 stated reason for building its information network.
