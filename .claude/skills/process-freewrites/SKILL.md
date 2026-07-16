@@ -14,11 +14,42 @@ Read the **Editorial notes** section at the bottom of this file before starting 
 it is the author's standing guidance and overrides the defaults here wherever
 they conflict.
 
+## Review gate (applies to every file written under `content/`)
+
+Every file this skill writes under `content/` — polished entries and archived
+freewrites alike — must carry these three front matter fields in addition to
+its section-specific ones:
+
+```yaml
+draft: true          # Hugo publish gate; the author removes it after review
+drafted_by: agent    # permanent provenance; never removed
+reviewed: false      # the author flips to true after editing
+```
+
+Hugo excludes `draft: true` pages from every build (unless `--buildDrafts` is
+passed), so unreviewed agent text never reaches the published site.
+
+Hard rules — no exceptions, in any phase or any later conversation:
+
+- **Never set `reviewed: true`.** Only the author does, after editing.
+- **Never remove `draft: true`.** Releasing an entry is the author's move.
+- **Never remove `drafted_by: agent`**, even when editing or copyediting a
+  file later.
+
+Lifecycle: the agent drafts (all three fields set) → the author edits and sets
+`reviewed: true` → optionally the author requests a final copyedit (see "Final
+copyedit" below) → the author removes `draft: true` and the next build
+publishes it.
+
 ## Resume check
 
 If `freewrites/inbox/PROPOSAL.md` exists, a previous analysis is pending.
 Present it and ask the author: proceed to Phase 2 with it, revise it, or discard
 and re-analyze. Do not re-analyze from scratch while it exists unless told to.
+
+Whenever this skill is invoked, also run `hugo list drafts` and report any
+outstanding unreviewed drafts so they are not forgotten. Do not modify them;
+reviewing and releasing drafts is the author's work (see "Review gate").
 
 ## Phase 1 — Analyze (read-only)
 
@@ -52,7 +83,9 @@ and re-analyze. Do not re-analyze from scratch while it exists unless told to.
    category structure and entry style.
 2. Write each approved entry to `content/vvell/<section>/<slug>.md` with frontmatter:
    `title`, `summary` (≤120 chars, evocative — it becomes the on-screen help-bar
-   text), `date` (today), and `sources: ["<freewrite-slug>", ...]`.
+   text), `date` (today), `sources: ["<freewrite-slug>", ...]`, and the three
+   review-gate fields (`draft: true`, `drafted_by: agent`, `reviewed: false` —
+   see "Review gate").
    Dispatches additionally require the in-world date (see WORLD.md, "The
    calendar"): `vvell: {cycle, week, day, watch}` (all 1-indexed integers).
    Propose a date that continues the story timeline in PROPOSAL.md and let
@@ -64,15 +97,40 @@ and re-analyze. Do not re-analyze from scratch while it exists unless told to.
    - `<slug>` is derived from the filename or content; if the target filename
      already exists, append `-2`, `-3`, …— never overwrite.
    - Frontmatter: `title` (derived from content), `summary` (≤120 chars,
-     describing the session), `date` (same as filename date), `raw: true`.
+     describing the session), `date` (same as filename date), `raw: true`, and
+     the three review-gate fields (`draft: true`, `drafted_by: agent`,
+     `reviewed: false`). The body is the author's verbatim text, but the
+     title and summary are agent-written, so the gate applies here too.
    - Body: the author's text **byte-for-byte verbatim**. No edits, no typo
      fixes, no reformatting.
    - The `sources` slugs written in step 2 must exactly match these filenames
      (without `.md`).
 4. Delete `freewrites/inbox/PROPOSAL.md`.
-5. Run `hugo` and confirm it exits 0 with no `sources:` warnings.
+5. Run `hugo` and confirm it exits 0 with no `sources:` warnings. Then run
+   `hugo list drafts` and confirm every file written in steps 2–3 appears in
+   the output — this proves the review gate is holding. If one is missing,
+   its front matter is wrong; fix it before reporting.
 6. Report: canon changes made, entries written (with sections), freewrites
-   archived. Suggest a commit but let the author review first.
+   archived — and list every new file awaiting review, with the release
+   procedure: edit the file, set `reviewed: true`, then delete the
+   `draft: true` line to publish on the next build. Suggest a commit but let
+   the author review first.
+
+## Final copyedit (optional, author-initiated)
+
+After the author has reviewed and edited an entry (`reviewed: true`), they may
+ask for a final copyedit pass. Rules:
+
+- Runs only when the author asks, and only on entries the author has already
+  edited (`reviewed: true` present). If asked to copyedit a file still marked
+  `reviewed: false`, point that out and stop.
+- Fix grammar, spelling, and consistency only — consistency means proper
+  nouns and facts against `WORLD.md` and the voice of the entry's section.
+  No rewording for style, no meaning changes.
+- Report each fix made (before → after).
+- Never touch the review-gate fields: `reviewed` stays as the author set it,
+  `draft: true` and `drafted_by: agent` are never added, removed, or changed
+  by this pass.
 
 ## Editorial notes (author's standing guidance — edit freely)
 
