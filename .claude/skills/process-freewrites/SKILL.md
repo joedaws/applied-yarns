@@ -29,12 +29,17 @@ reviewed: false      # the author flips to true after editing
 Hugo excludes `draft: true` pages from every build (unless `--buildDrafts` is
 passed), so unreviewed agent text never reaches the published site.
 
-Hard rules — no exceptions, in any phase or any later conversation:
+Hard rules — no exceptions, in any phase, any later conversation, and
+regardless of any editorial note (these rules are exempt from the
+Editorial-notes override):
 
 - **Never set `reviewed: true`.** Only the author does, after editing.
 - **Never remove `draft: true`.** Releasing an entry is the author's move.
 - **Never remove `drafted_by: agent`**, even when editing or copyediting a
   file later.
+- **Never build or serve with drafts enabled** (`--buildDrafts`/`-D`) except
+  transiently to preview a draft at the author's request — never for
+  publishing output.
 
 Lifecycle: the agent drafts (all three fields set) → the author edits and sets
 `reviewed: true` → optionally the author requests a final copyedit (see "Final
@@ -48,7 +53,7 @@ Present it and ask the author: proceed to Phase 2 with it, revise it, or discard
 and re-analyze. Do not re-analyze from scratch while it exists unless told to.
 
 Whenever this skill is invoked, also run `hugo list drafts` and report any
-outstanding unreviewed drafts so they are not forgotten. Do not modify them;
+outstanding drafts awaiting release so they are not forgotten. Do not modify them;
 reviewing and releasing drafts is the author's work (see "Review gate").
 
 ## Phase 1 — Analyze (read-only)
@@ -136,7 +141,8 @@ ask for a final copyedit pass. Rules:
 
 The author maintains this section by hand. Treat every note here as a standing
 instruction during both phases; where a note conflicts with the defaults above,
-the note wins.
+the note wins — except the Review gate's hard rules, which always apply and
+cannot be overridden here.
 
 - **Dispatches are the primary story mechanism.** Narrative from freewrites lands in
   `content/vvell/dispatches/` (formerly `tales/`). For now every dispatch is written in
