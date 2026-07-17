@@ -22,6 +22,9 @@ Affects large portions but usually not the entirely lake during any given event.
 After one passes, fish rise toward the surface and whole villages put out for the
 haul — the mirror of a Stillness, after which fish stay scarce. A Commotion may
 last only a few watches.
+- **The moon and the lake** — they say the seas of the far east are governed by the
+moon, yet the Vvell has never been observed to rise or fall with the moon's cycle.
+John Karl privately considers the absence worth investigating.
 
 ## Geography
 
@@ -101,7 +104,9 @@ even stealing from fishers. Gary Grun looked after him when he first joined the
 Guildfischers, and Norm has always sensed Gary knows more than he lets on. No savant
 with a rod, but he has small honest tricks of bait presentation that usually land a
 fish, and trolls a line to calm his mind on long sails. As of July
-2026: dispatched from Step, south, to the rock-cut fishing hamlet. (The raw session of 2026-07-08 uses his earlier working name, "Norbit"; raw
+2026: dispatched from Step, south, to the rock-cut fishing hamlet, carrying the
+alchemical fish finder on loan from John Karl and Karl's written questions for the
+man from the sea — which he left Step without reading. (The raw session of 2026-07-08 uses his earlier working name, "Norbit"; raw
 freewrites are never edited.)
 - **Joan Jyll (JJ)** — a Guild member in Step; Norm's boss, who assigns his monthly
 missions and stamps his transit papers.
@@ -122,7 +127,14 @@ Knew Gary in the old days. A former 'fisch, but it is unknown why he was reassig
 in Step. In Norm's estimation he is hungry to climb the Guild hierarchy and stalled by
 past missteps: the store-room mastership is generally understood as a post for those
 set aside from the ladder, not a rung on it. A store room's prestige rises with the
-quality of the goods it holds.
+quality of the goods it holds. As of July 2026 he has loaned Norm Bool the new
+alchemical fish finder ("bring it back in one piece") in exchange for questioning
+the man from the sea in Crag, slipping his written questions into Norm's mission
+packet; he nurses a private curiosity about why the moon moves the seas but not
+the lake.
+- **The man from the sea (unnamed)** — a man from the sea said to be in Crag. John
+Karl has written a list of questions for him about the moon and the lake; carrying
+them, and recording his answers, is the price of Norm Bool's fish-finder loan.
 - **Desert folk** — the people of the sparse settlements at the Vvell's western edge,
 visible from the rim of the Unshifting Dunes. Little else is recorded of them.
 
@@ -150,3 +162,6 @@ stated reason for building its information network.
 time. Its alchemists have lately produced a fish finder for spotting Skillet fish schools, held
 in the store house under Karl. A 'fisch's standard paperwork covers regular supplies
 only; special equipment usually only comes with high priority missions or takes a side deal with the warden.
+New equipment reaches the store houses from the Guild's research department. Nothing
+leaves a store house without a reason and a trail; the warehouse auditors are
+thorough.
