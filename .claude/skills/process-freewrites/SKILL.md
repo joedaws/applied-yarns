@@ -92,9 +92,12 @@ reviewing and releasing drafts is the author's work (see "Review gate").
    review-gate fields (`draft: true`, `drafted_by: agent`, `reviewed: false` —
    see "Review gate").
    Dispatches additionally require the in-world date (see WORLD.md, "The
-   calendar"): `vvell: {cycle, week, day, watch}` (all 1-indexed integers).
-   Propose a date that continues the story timeline in PROPOSAL.md and let
-   the author confirm or adjust it.
+   calendar"): `vvell: {cycle, week, day}` (all 1-indexed integers). When a
+   dispatch shares its day with existing dispatches, give every dispatch on
+   that day a `seq` ordinal (1-indexed) fixing their order; the author's
+   editor-note timestamps in the raw freewrites indicate the intended order.
+   Propose the date (and any `seq`) in PROPOSAL.md and let the author
+   confirm or adjust.
    - Match the established voice of the target section's existing entries.
    - Every proper noun must exist in `WORLD.md` after step 1.
 3. Move each inbox freewrite to `content/vvell/freewrites/<YYYY-MM-DD>-<slug>.md`:

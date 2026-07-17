@@ -7,7 +7,6 @@ vvell:
   cycle: 7   # Sa
   week: 5    # Llan
   day: 1     # Tanndyth
-  watch: 2   # Noon
 ---
 
 The rumor Norm Bool wanted was the mine, and he knew better than to say so.

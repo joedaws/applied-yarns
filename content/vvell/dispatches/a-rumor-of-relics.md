@@ -7,7 +7,7 @@ vvell:
   cycle: 7   # Sa
   week: 5    # Llan
   day: 3     # Durrdyth
-  watch: 2   # Noon
+  seq: 2     # second of this day
 ---
 
 The strange thing about Gary was that he never seemed worried about surviving, and

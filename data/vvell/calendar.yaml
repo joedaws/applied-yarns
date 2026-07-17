@@ -1,6 +1,6 @@
 # The Vvell calendar (see WORLD.md): 16 lunar cycles per year, 8 moon-phase
-# weeks per cycle, 4 element days per week, 4 watches per day. 1-indexed.
+# weeks per cycle, 4 element days per week. The day is the finest unit of
+# record; watches survive only as informal speech. 1-indexed.
 cycles: ["Un", "Da", "Ti", "Wa", "Pu", "Ce", "Sa", "Wy", "Na", "De", "Ud", "Du", "Ta", "Pe", "Py", "Ar"]
 weeks: ["Neyd", "Egin", "Hanr", "Bron", "Llan", "Cill", "Olaf", "Henn"]
 days: ["Tanndyth", "Gwindyth", "Durrdyth", "Dairdyth"]
-watches: ["Dawn", "Noon", "Dusk", "Dark"]

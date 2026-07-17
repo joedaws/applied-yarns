@@ -67,8 +67,11 @@ and the rumor is being taken seriously.
 ## The calendar
 
 The known world keeps lunar time. A year is **16 cycles**; each cycle is one
-full lunation of **8 weeks**; each week is **4 days**; each day is **4
-watches** — a 32-day cycle and a 512-day year.
+full lunation of **8 weeks**; each week is **4 days** — a 32-day cycle and a
+512-day year. The day is the finest unit of formal record. In speech people
+still divide it loosely into watches (dawn, noon, dusk, dark) for durations
+and times of day — "a Commotion may last only a few watches" — but no watch
+appears in a dateline.
 
 - **Cycles**, in order: Un, Da, Ti, Wa, Pu, Ce, Sa, Wy, Na, De, Ud, Du, Ta,
   Pe, Py, Ar.
@@ -76,11 +79,11 @@ watches** — a 32-day cycle and a 512-day year.
   Hanr (first quarter), Bron (waxing gibbous), Llan (full), Cill (waning
   gibbous), Olaf (last quarter), Henn (old moon).
 - **Days**: Tanndyth (fire), Gwindyth (wind), Durrdyth (water), Dairdyth (earth).
-- **Watches**: Dawn, Noon, Dusk, Dark.
 
-A dateline is written: "Durrdyth of the Llan week of Sa, the Noon watch."
-Years are counted but not yet named in the record. (Real-world dates in
-frontmatter and freewrites are authoring records, not canon time.)
+A dateline is written: "Durrdyth of the Llan week of Sa." Years are counted
+but not yet named in the record. (Real-world dates in frontmatter and
+freewrites are authoring records, not canon time; dispatches sharing a day
+are ordered editorially by a `seq` ordinal in frontmatter.)
 
 ## Peoples
 

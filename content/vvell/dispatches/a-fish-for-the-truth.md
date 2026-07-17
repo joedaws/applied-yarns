@@ -7,7 +7,7 @@ vvell:
   cycle: 7   # Sa
   week: 5    # Llan
   day: 3     # Durrdyth
-  watch: 1   # Dawn
+  seq: 1     # first of this day
 ---
 
 Gary Grun had every right to be a bitter man, and had declined.

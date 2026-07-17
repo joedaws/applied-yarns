@@ -1,6 +1,6 @@
 {{- /*
   Renders a dispatch's in-world dateline, e.g.
-  "Durrdyth of the Llan week of Sa, the Noon watch."
+  "Durrdyth of the Llan week of Sa."
   Context: the dispatch Page. Fails the build if the vvell date is missing.
 */ -}}
 {{- $cal := hugo.Data.vvell.calendar -}}
@@ -8,7 +8,7 @@
 {{- if not $d -}}
   {{- errorf "vvell/dateline: %s has no vvell date frontmatter" .File.Path -}}
 {{- else -}}
-  {{- range $k := slice "cycle" "week" "day" "watch" -}}
+  {{- range $k := slice "cycle" "week" "day" -}}
     {{- if not (isset $d $k) -}}
       {{- errorf "vvell/dateline: %s is missing vvell.%s" $.File.Path $k -}}
     {{- end -}}
@@ -16,6 +16,5 @@
   {{- $day := index $cal.days (sub (int $d.day) 1) -}}
   {{- $week := index $cal.weeks (sub (int $d.week) 1) -}}
   {{- $cycle := index $cal.cycles (sub (int $d.cycle) 1) -}}
-  {{- $watch := index $cal.watches (sub (int $d.watch) 1) -}}
-  {{- printf "%s of the %s week of %s, the %s watch" $day $week $cycle $watch -}}
+  {{- printf "%s of the %s week of %s" $day $week $cycle -}}
 {{- end -}}

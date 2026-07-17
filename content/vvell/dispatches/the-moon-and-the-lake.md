@@ -10,7 +10,7 @@ vvell:
   cycle: 7   # Sa
   week: 5    # Llan
   day: 3     # Durrdyth
-  watch: 3   # Dusk
+  seq: 3     # third of this day
 ---
 
 The door of the great store room was heavier than it needed to be, and Norm Bool

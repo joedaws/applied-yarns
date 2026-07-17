@@ -10,7 +10,6 @@ vvell:
   cycle: 7   # Sa
   week: 4    # Bron
   day: 4     # Dairdyth
-  watch: 3   # Dusk
 ---
 
 The wind arrived out of nothing at all.
