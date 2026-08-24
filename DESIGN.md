@@ -16,7 +16,7 @@ and `assets/` are Hugo-specific.
 - Site structure: the site root is **Applied Yarns**, a spare landing listing writing
   projects; Vvell lives under `/vvell/`. Vvell's sections: **Dispatches** (a
   linear serial — Norm Bool's story, read front-to-back MSPA-style with in-world
-  datelines, a big "==>" next link, and a localStorage Resume bookmark),
+  datelines  and a localStorage Resume bookmark),
   **Bestiary** (creatures), **Peoples** (cultures), **Politics** (factions,
   treaties), **The Lake** (mysteries, apocrypha, depth-lore). The in-world
   calendar is canon in `WORLD.md`; its name tables live in
